@@ -32,8 +32,21 @@ Category folder / skill folder / `SKILL.md` — the same shape Hermes uses in a 
 
 1. New folder at `category/name/` with a `SKILL.md` (frontmatter: name, description).
 2. Commit and push.
-3. In each profile that should have it: `hermes -p <profile> skills install cvanaalst/hermes-skills/<name>`
+3. In each profile that should have it:
+   `hermes -p <profile> skills install --force skills-sh/cvanaalst/hermes-skills/<name>`
    (or `hermes -p <profile> skills update` for ones already installed).
+
+   The `skills-sh/` prefix is how Hermes resolves a GitHub-resident skill; the bare
+   `cvanaalst/hermes-skills/<name>` form falls back to the same index and works too when
+   the entry is fresh. `--force` is needed because the skill-security scanner flags
+   `os.environ` reads in our scripts (dump_all_env / python_os_environ /
+   agent_config_ref) — our own scripts read their credentials from .env, so the scan
+   verdict is expected. Review the finding list before forcing anything else.
+
+Two skills are mirrored here but stay installed locally rather than tap-installed:
+`design-taste-frontend` (≈1000 files / 40 MB of assets — per-file API install is
+impractical) and `be-tv-price-watch` (skills.sh index entry for this repo is stale;
+it is also the one-off slated to be merged into `product-watch`).
 
 ## Editing a skill
 
