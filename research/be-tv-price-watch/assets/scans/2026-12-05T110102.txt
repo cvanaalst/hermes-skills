@@ -1,0 +1,27 @@
+# 65" candidate scan 2026-W49 · 2026-12-05 11:01 UTC
+# 566 products seen, 114 at 65 inch, 34 above € 900; tracked in listing: 11
+# previous scan: 2026-11-28T132507.json
+
+NEW      €  1399 InStock     978455 TCL SQD Mini LED 65" 80L (2026)
+NEW      €   949 InStock     978764 Samsung Mini-LED 65 inches M83H (2026)
+NEW      €   918 InStock     977090 Sony BRAVIA 2 II LED 65 inches (2026)
+NEW      €   904 OutOfStock  979157 Hisense ULED 65 inches U79SE (2026)
+PENDING  €  2159 InStock     980696 Sony BRAVIA 7 II True RGB 65 inches (2026)
+PENDING  €  1799 InStock     983704 Sony Bravia 6 65" OLED (2026)
+PENDING  €  1739 InStock     978782 Samsung 65" The Frame Pro (2026)
+PENDING  €  1699 InStock     981667 Philips Ambilight 65 inches OLED761 (2026)
+PENDING  €  1599 InStock     978731 Samsung OLED 65 inches S83H (2026)
+PENDING  €  1499 InStock     978740 Samsung Micro RGB 65 inches R85H (2026)
+PENDING  €  1499 InStock     977602 LG OLED 65 inches B6 (2026)
+PENDING  €  1499 InStock     981894 LG QNED Gallery TV 65 inches LX7 (2026)
+PENDING  €  1339 InStock     979173 Hisense RGB Mini-LED 65 inches UR8S (2026)
+PENDING  €  1299 InStock     977610 LG Mini-LED 65 inches QNED93 (2026)
+PENDING  €  1249 InStock     977606 LG RGB Mini-LED 65 inches MRGB86 (2026)
+PENDING  €  1199 InStock     978759 Samsung Neo QLED 65 inches QN80H (2026)
+PENDING  €  1199 InStock     977614 LG Mini-LED 65 inches QNED85 (2026)
+PENDING  €  1199 InStock     979178 Hisense QLED 65 inches S7S (2026)
+PENDING  €  1099 InStock     979162 Hisense ULED 65 inches U79S PRO (2026)
+PENDING  €  1099 InStock     978462 TCL QD Mini LED 65" A400 Pro (2026)
+PENDING  €  1099 InStock     978451 TCL RGB Mini-LED 65 inches RM7L (2026)
+PENDING  €  1059 OutOfStock  981662 Philips Ambilight 65" PQS9001 (2026)
+PENDING  €  1049 InStock     977095 Sony BRAVIA 3 II LED 65 inches (2026)

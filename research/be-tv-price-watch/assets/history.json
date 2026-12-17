@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "65\" TV price watch — Belgium",
+    "currency": "EUR",
+    "note": "Prices incl. 21% VAT, read from the Coolblue product pages on 6 Dec 2026 (all 13 pages HTTP 200). The W47-W48 columns are the earlier Sunday readings. Post-Black-Friday list prices applied from W49 on; the W49 ranking was re-derived on 5 Dec 2026 from measured reviews plus Coolblue stock readings. Free delivery at Coolblue, MediaMarkt (>EUR 50), Vanden Borre, Krefel.",
+    "recommendation": {
+      "overall": {
+        "model_id": "lg-g6-65",
+        "why": "2.316 nits @10% / 432 full-field, DV, 4x HDMI 2.1 48Gbps, 9,2 ms (AVForums, 65-inch, Mar 2026) · THE OLED to beat: Samsung S95H is brighter (2.704 nits) but costs ~EUR 530 more and has no Dolby Vision"
+      },
+      "value": {
+        "model_id": "tcl-c8l-65",
+        "why": "2.040 zones, 3.764 nits @10% / 674 full-field, DV, 4x HDMI 2.1 144Hz (FlatpanelsHD, 65-inch, Sep 2026) · twice the dimming zones and more peak brightness than the Hisense UR9S for less money; back in stock at Coolblue on 5 Dec"
+      },
+      "budget": {
+        "model_id": "lg-b6-65",
+        "why": "835-895 nits @10% / 154 full-field, DV, 4x HDMI 2.1 48Gbps, 8,9 ms (TechRadar, 65-inch tested, May 2026) · cheapest set here that still has a measured review; OLED SE panel is glare-prone, no polariser"
+      }
+    },
+    "current_run": {
+      "week": "2026-W49",
+      "verified_utc": "2026-12-06 11:01",
+      "baseline": "2026-11-29 (2026-W48)",
+      "note": "W49 column appended by the Sunday price run 6 Dec 2026; ranking re-derived by the Saturday research job 2026-12-05 11:40 UTC."
+    },
+    "recommendation_week": "2026-W49",
+    "recommendation_history": {
+      "2026-W47": {
+        "overall": {
+          "model_id": "lg-g6-65",
+          "why": "Dolby Vision, 3.106 nits peak, 4x HDMI 2.1"
+        },
+        "value": {
+          "model_id": "lg-c6-65",
+          "why": "best OLED per euro"
+        },
+        "budget": {
+          "model_id": "tcl-c8l-65",
+          "why": "2.040 zones at € 1.099 · Coolblue sold out 22 Nov, MediaMarkt still lists € 1.099"
+        },
+        "derived_utc": "2026-11-22 11:00",
+        "basis": "initial research pass (seed shortlist); not re-derived since",
+        "entrants_considered": 0
+      },
+      "2026-W48": {
+        "overall": {
+          "model_id": "lg-g6-65",
+          "why": "2.316 nits @10% + DV, 9,2 ms · Samsung S95H is the brighter twin at the same € 2.199 but has no Dolby Vision"
+        },
+        "value": {
+          "model_id": "lg-c6-65",
+          "why": "1.402 nits @10%, DV, 4x HDMI 2.1 at € 1.749"
+        },
+        "budget": {
+          "model_id": "hisense-ur9s-65",
+          "why": "cheapest IN STOCK set with a measured brightness claim; TCL C8L at € 1.099 unavailable at Coolblue (2 runs)"
+        },
+        "derived_utc": "2026-11-28 13:45",
+        "basis": "scan of 565 Coolblue products (30 qualified); measured re-check AVForums (G6/C6 65\"), FlatpanelsHD (S99H/S95H 65\"), digitec+RTINGS (R95H), FlatpanelsHD (C8L 65\") ; W47 figures for G6 corrected from 3.106 nits peak to 2.316 nits @10%",
+        "entrants_admitted": [
+          "samsung-s95h-65",
+          "samsung-r95h-65"
+        ],
+        "entrants_rejected": [
+          {
+            "name": "Sony Bravia 7 II 65\" € 1.999",
+            "reason": "measured review exists (AVForums) but only the 55-inch was tested - not verified at 65-inch"
+          },
+          {
+            "name": "Sony Bravia 6 OLED 65\" € 1.599",
+            "reason": "no independent measured review found for the 2026 model"
+          },
+          {
+            "name": "Samsung The Frame Pro 65\" € 1.599",
+            "reason": "design-first trim of the same panel; no independent measured review"
+          },
+          {
+            "name": "Hisense UR8S / TCL RM7L / LG MRGB86 (€ 999-1.189)",
+            "reason": "no independent measured review at 65-inch; not ranked"
+          }
+        ]
+      },
+      "2026-W49": {
+        "overall": {
+          "model_id": "lg-g6-65",
+          "why": "2.316 nits @10% / 432 full-field, DV, 4x HDMI 2.1 48Gbps, 9,2 ms (AVForums, 65-inch, Mar 2026) - re-verified; the only OLED here that is both bright and Dolby Vision capable"
+        },
+        "value": {
+          "model_id": "tcl-c8l-65",
+          "why": "2.040 zones, 3.764 nits @10% / 674 full-field, DV, 4x HDMI 2.1 144Hz (FlatpanelsHD, 65-inch, Sep 2026) at EUR 1.799 in stock - beats the Hisense UR9S (980 zones, 3.201 nits) on both measurements and price"
+        },
+        "budget": {
+          "model_id": "lg-b6-65",
+          "why": "835-895 nits @10% / 154 full-field, 8,9 ms, DV, 4x HDMI 2.1 48Gbps (TechRadar 65-inch, May 2026; choose.tv 65-inch, ~800 nits) at EUR 1.499 - the only sub-EUR 1.600 set with a 65-inch measured review"
+        },
+        "derived_utc": "2026-12-05 11:40",
+        "basis": "scan of 566 Coolblue products (34 qualified, 4 new); re-checked measured 65-inch evidence: AVForums (G6 OLED65G6, UR9S 65UR9S), FlatpanelsHD (C8L 65), TechRadar + choose.tv (B6 65), RTINGS + choose.tv (Bravia 6 65, S85H 65), choose.tv (OLED761 65); Coolblue product-page price/stock read for every model named here on 2026-12-05; Black Friday pricing had reverted to list, which moved value from C6 to C8L and budget from UR9S to B6",
+        "entrants_admitted": [
+          "lg-b6-65"
+        ],
+        "entrants_rejected": [
+          {
+            "name": "TCL 80L (65MSQLED80L) EUR 1.399",
+            "reason": "no independent measured review at 65-inch - only TCL's own 646-zone/2.000-nit claims and Coolblue customer scores"
+          },
+          {
+            "name": "Sony Bravia 6 OLED 65\" EUR 1.799",
+            "reason": "measured review now exists (RTINGS, K-65A60, Oct 2026; choose.tv 65-inch ~700 nits) but it is dominated: EUR 300 more than the LG B6 and half the peak brightness, and half the zones of the TCL C8L at the same price - unranked"
+          },
+          {
+            "name": "Philips OLED761 65\" EUR 1.699",
+            "reason": "measured at 65-inch (choose.tv, Oct 2026: ~800 nits peak, 784-nit film highlight) but EUR 200 more than the LG B6 with the same OLED SE class panel, slower input lag and a weaker app platform (Titan OS) - unranked, only if Ambilight is the requirement"
+          },
+          {
+            "name": "Samsung S83H 65\" EUR 1.599",
+            "reason": "measured panel (RTINGS S85H 65-inch, Oct 2026; choose.tv ~900 nits peak) but no Dolby Vision and EUR 100 more than the LG B6 - does not win a tier"
+          },
+          {
+            "name": "Samsung R85H / LG MRGB86 / Hisense UR8S / Sony Bravia 3 II (EUR 1.049-1.499)",
+            "reason": "no independent measured review at 65-inch; not ranked"
+          }
+        ]
+      }
+    },
+    "scan": {
+      "last_file": "2026-12-05T110102.json",
+      "last_week": "2026-W49",
+      "products_seen": 566,
+      "qualified": 34,
+      "new_since_last_scan": 4,
+      "pending_untracked": 19,
+      "checked_utc": "2026-12-05 11:01"
+    }
+  },
+  "models": [
+    {
+      "id": "samsung-s99h-65",
+      "rank": 5,
+      "name": "Samsung S99H 65\"",
+      "panel": "QD-OLED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/978717/samsung-oled-65-s99h-2026.html",
+      "why": "Brightest OLED measured (2.704 nits @10%), matte screen, 4x HDMI 2.1 · no Dolby Vision",
+      "status": "active",
+      "history": {
+        "2026-W47": 2499.0,
+        "2026-W48": 2499.0,
+        "2026-W49": 2999.0
+      },
+      "availability": {
+        "2026-W47": "InStock",
+        "2026-W48": "OutOfStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "lg-g6-65",
+      "rank": 1,
+      "name": "LG G6 65\"",
+      "panel": "WOLED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/977591/lg-oled-evo-65-inches-g6-2026.html",
+      "why": "2.316 nits @10% / 432 full-field, DV, 4x HDMI 2.1 48Gbps, 9,2 ms input lag (AVForums, 65-inch, Mar 2026)",
+      "status": "active",
+      "history": {
+        "2026-W47": 2199.0,
+        "2026-W48": 2199.0,
+        "2026-W49": 2399.0
+      },
+      "availability": {
+        "2026-W47": "InStock",
+        "2026-W48": "InStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "sony-bravia-8-ii-65",
+      "rank": 7,
+      "name": "Sony Bravia 8 II 65\"",
+      "panel": "QD-OLED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/962908/sony-bravia-8-ii-65-inches-qd-oled-2025.html",
+      "why": "Best processing and motion, Dolby Vision · only 2 of 4 HDMI at 48Gbps, no HDR10+",
+      "status": "active",
+      "history": {
+        "2026-W47": 2399.0,
+        "2026-W48": 2399.0,
+        "2026-W49": 2719.0
+      },
+      "availability": {
+        "2026-W47": "InStock",
+        "2026-W48": "InStock",
+        "2026-W49": "OutOfStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "philips-oled951-65",
+      "rank": 12,
+      "name": "Philips OLED951 65\"",
+      "panel": "OLED+",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/981675/philips-ambilight-65-oled951-2026.html",
+      "why": "Ambilight XL, Dolby Vision 2, 4x HDMI 2.1 — no independent lab review yet",
+      "status": "dropped",
+      "history": {
+        "2026-W47": 2919.0,
+        "2026-W48": 2919.0,
+        "2026-W49": 3299.0
+      },
+      "availability": {
+        "2026-W47": "OutOfStock",
+        "2026-W48": "OutOfStock",
+        "2026-W49": "OutOfStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC",
+      "dropped_week": "2026-W48",
+      "drop_reason": "Coolblue out of stock on both W47 (22 Nov) and W48 (29 Nov) runs - tracked-source drop, not a market exit: verified same day still in stock and buyable at Vanden Borre for EUR 2.899 (65OLED951/12), and listed at ~EUR 2.797-2.899 by BE price index"
+    },
+    {
+      "id": "sony-bravia-9-ii-65",
+      "rank": 13,
+      "name": "Sony Bravia 9 II 65\"",
+      "panel": "RGB Mini-LED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/980691/sony-bravia-9-ii-true-rgb-65-inches-2026.html",
+      "why": "Best LCD: 1.530 zones, 3.975 nits, near-OLED contrast · out of stock in BE",
+      "status": "dropped",
+      "history": {
+        "2026-W47": 3799.0,
+        "2026-W49": 3799.0
+      },
+      "availability": {
+        "2026-W47": "OutOfStock",
+        "2026-W49": "OutOfStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC",
+      "dropped_week": "2026-W47",
+      "drop_reason": "Coolblue out of stock on both runs (19 + 22 Nov); still listed at MediaMarkt & HelloTV for € 3.799 — tracked-source drop, not a market exit"
+    },
+    {
+      "id": "lg-c6-65",
+      "rank": 6,
+      "name": "LG C6 65\"",
+      "panel": "WOLED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/977596/lg-oled-evo-65-inches-c6-2026.html",
+      "why": "1.402 nits @10% / 245 full-field, DV, 4x HDMI 2.1, 9,1 ms (AVForums 65-inch) · no longer the value pick: after Black Friday it sits within EUR 70 of the brighter G6",
+      "status": "active",
+      "history": {
+        "2026-W47": 1749.0,
+        "2026-W48": 1749.0,
+        "2026-W49": 2199.0
+      },
+      "availability": {
+        "2026-W47": "InStock",
+        "2026-W48": "InStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "samsung-s90h-65",
+      "rank": 10,
+      "name": "Samsung S90H 65\"",
+      "panel": "QD-OLED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/978726/samsung-oled-65-inches-s90h-2026.html",
+      "why": "QD-OLED, LCD-like brightness · glossier than S95H/S99H, no DV; post-Black-Friday the price reverted, so read the W49 column before buying",
+      "status": "active",
+      "history": {
+        "2026-W47": 1699.0,
+        "2026-W48": 1699.0,
+        "2026-W49": 2299.0
+      },
+      "availability": {
+        "2026-W47": "InStock",
+        "2026-W48": "OutOfStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "hisense-ur9s-65",
+      "rank": 9,
+      "name": "Hisense UR9S 65\"",
+      "panel": "RGB Mini-LED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/979166/hisense-rgb-mini-led-65-inches-ur9s-2026.html",
+      "why": "3.201 nits @10% / 905 full-field, 92% BT.2020, 980 zones (AVForums, 65-inch, Oct 2026) · VIDAA ads, 3x HDMI 2.1, 24,6 ms game lag; RTINGS counts 1.056 zones for the UR9SG sibling",
+      "status": "active",
+      "history": {
+        "2026-W47": 1499.0,
+        "2026-W48": 1499.0,
+        "2026-W49": 1889.0
+      },
+      "availability": {
+        "2026-W47": "InStock",
+        "2026-W48": "InStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "philips-oled811-65",
+      "rank": 11,
+      "name": "Philips OLED811 65\"",
+      "panel": "OLED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/981672/philips-ambilight-65-inches-oled811-2026.html",
+      "why": "Ambilight + 4x HDMI 2.1, Dolby Vision 2 later · Titan OS ads, ~230 nits full-field",
+      "status": "dropped",
+      "history": {
+        "2026-W47": 1799.0,
+        "2026-W48": 1799.0,
+        "2026-W49": 2269.0
+      },
+      "availability": {
+        "2026-W47": "InStock",
+        "2026-W48": "OutOfStock",
+        "2026-W49": "OutOfStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC",
+      "dropped_week": "2026-W49",
+      "drop_reason": "Coolblue out of stock on both W48 (29 Nov) and W49 (6 Dec) runs - tracked-source drop. Second-retailer re-read attempted 6 Dec: Vanden Borre's Philips 65-inch listing (8/8 products) does not carry 65OLED811/12 (only 801/851/951); MediaMarkt search page returned no product grid (client-rendered). No second Belgian listing confirmed, so the drop stands but a market exit is unverified."
+    },
+    {
+      "id": "tcl-c8l-65",
+      "rank": 2,
+      "name": "TCL C8L 65\"",
+      "panel": "SQD Mini-LED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/978446/tcl-sqd-mini-led-65-inches-c89l-2026.html",
+      "why": "2.040 zones, 3.764 nits @10% / 674 full-field, DV, 4x HDMI 2.1 144Hz (FlatpanelsHD, 65-inch, Sep 2026) · the brightest LCD per euro; the old 'under EUR 1.200' claim is retired - it trades at EUR 1.799",
+      "status": "active",
+      "history": {
+        "2026-W47": 1099.0,
+        "2026-W48": 1099.0,
+        "2026-W49": 1799.0
+      },
+      "availability": {
+        "2026-W47": "OutOfStock",
+        "2026-W48": "OutOfStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC",
+      "dropped_week": "2026-W48",
+      "drop_reason": "Coolblue out of stock W47+W48 (22/29 Nov); REINSTATED 2026-W49 - Coolblue page returned InStock at EUR 1.799 on 6 Dec 2026. W48 drop kept in the series for audit.",
+      "reinstated_week": "2026-W49"
+    },
+    {
+      "id": "samsung-s95h-65",
+      "name": "Samsung S95H 65\"",
+      "panel": "QD-OLED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/978721/samsung-oled-65-inches-s95h-2026.html",
+      "why": "2.704 nits @10% / 458 full-field, 4x HDMI 2.1 48Gbps 165Hz, matte · no Dolby Vision, 10,7 ms (FlatpanelsHD 65-inch)",
+      "status": "new",
+      "added_week": "2026-W48",
+      "rank": 4,
+      "history": {
+        "2026-W48": 2199.0,
+        "2026-W49": 2799.0
+      },
+      "availability": {
+        "2026-W48": "InStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "samsung-r95h-65",
+      "name": "Samsung R95H Micro RGB 65\"",
+      "panel": "Micro RGB LED",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/978736/samsung-micro-rgb-65-r95h-2026.html",
+      "why": "RGB backlight: ~2.300 nits small-window, near-OLED blacks without haloing (digitec/RTINGS, tested size not confirmed) · no Dolby Vision; demoted below the confirmed-65-inch sets until a 65-inch measurement is published",
+      "status": "new",
+      "added_week": "2026-W48",
+      "rank": 8,
+      "history": {
+        "2026-W48": 2399.0,
+        "2026-W49": 2899.0
+      },
+      "availability": {
+        "2026-W48": "InStock",
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    },
+    {
+      "id": "lg-b6-65",
+      "rank": 3,
+      "name": "LG B6 65\"",
+      "panel": "WOLED (OLED SE)",
+      "shop": "Coolblue",
+      "url": "https://www.coolblue.be/en/product/977602/lg-oled-65-inches-b6-2026.html",
+      "why": "835-895 nits @10% / 154 full-field, 8,9 ms, DV, 4x HDMI 2.1 48Gbps (TechRadar, 65-inch tested, May 2026; choose.tv 65-inch ~800 nits) · OLED SE panel has no polariser, so reflections show in a bright room",
+      "status": "new",
+      "added_week": "2026-W49",
+      "history": {
+        "2026-W49": 1499.0
+      },
+      "availability": {
+        "2026-W49": "InStock"
+      },
+      "last_checked": "2026-12-06 11:01 UTC"
+    }
+  ]
+}

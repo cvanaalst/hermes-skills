@@ -1,0 +1,438 @@
+{
+ "week": "2026-W48",
+ "scanned_utc": "2026-11-28 13:25",
+ "brands": [
+  "samsung",
+  "lg",
+  "philips",
+  "hisense",
+  "tcl",
+  "sony"
+ ],
+ "pages_ok": 27,
+ "failures": [],
+ "products_seen": 565,
+ "size_matched_65": 111,
+ "bar_eur": 900.0,
+ "qualified_count": 30,
+ "tracked_in_listing": 9,
+ "tracked_missing_from_listing": [
+  "962908"
+ ],
+ "previous_scan_week": "2026-W48",
+ "previous_scan_file": "2026-11-28T1323.json",
+ "new_since_last_scan": [],
+ "pending_untracked": [
+  {
+   "id": "978736",
+   "name": "Samsung Micro RGB 65\" R95H (2026)",
+   "price": 2399.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978736/samsung-micro-rgb-65-r95h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978721",
+   "name": "Samsung OLED 65 inches S95H (2026)",
+   "price": 2199.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978721/samsung-oled-65-inches-s95h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "980696",
+   "name": "Sony BRAVIA 7 II True RGB 65 inches (2026)",
+   "price": 1999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/980696/sony-bravia-7-ii-true-rgb-65-inches-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978782",
+   "name": "Samsung 65\" The Frame Pro (2026)",
+   "price": 1599.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978782/samsung-65-the-frame-pro-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "983704",
+   "name": "Sony Bravia 6 65\" OLED (2026)",
+   "price": 1599.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/983704/sony-bravia-6-65-oled-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978731",
+   "name": "Samsung OLED 65 inches S83H (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978731/samsung-oled-65-inches-s83h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978740",
+   "name": "Samsung Micro RGB 65 inches R85H (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978740/samsung-micro-rgb-65-inches-r85h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977602",
+   "name": "LG OLED 65 inches B6 (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977602/lg-oled-65-inches-b6-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981894",
+   "name": "LG QNED Gallery TV 65 inches LX7 (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/981894/lg-qned-gallery-tv-65-inches-lx7-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977606",
+   "name": "LG RGB Mini-LED 65 inches MRGB86 (2026)",
+   "price": 1199.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977606/lg-rgb-mini-led-65-inches-mrgb86-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981667",
+   "name": "Philips Ambilight 65 inches OLED761 (2026)",
+   "price": 1199.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/981667/philips-ambilight-65-inches-oled761-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "979173",
+   "name": "Hisense RGB Mini-LED 65 inches UR8S (2026)",
+   "price": 1189.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/979173/hisense-rgb-mini-led-65-inches-ur8s-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "979178",
+   "name": "Hisense QLED 65 inches S7S (2026)",
+   "price": 1099.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/979178/hisense-qled-65-inches-s7s-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978759",
+   "name": "Samsung Neo QLED 65 inches QN80H (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978759/samsung-neo-qled-65-inches-qn80h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977610",
+   "name": "LG Mini-LED 65 inches QNED93 (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977610/lg-mini-led-65-inches-qned93-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981662",
+   "name": "Philips Ambilight 65\" PQS9001 (2026)",
+   "price": 999.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/981662/philips-ambilight-65-pqs9001-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978462",
+   "name": "TCL QD Mini LED 65\" A400 Pro (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978462/tcl-qd-mini-led-65-a400-pro-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978451",
+   "name": "TCL RGB Mini-LED 65 inches RM7L (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978451/tcl-rgb-mini-led-65-inches-rm7l-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977095",
+   "name": "Sony BRAVIA 3 II LED 65 inches (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977095/sony-bravia-3-ii-led-65-inches-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977614",
+   "name": "LG Mini-LED 65 inches QNED85 (2026)",
+   "price": 949.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977614/lg-mini-led-65-inches-qned85-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "979162",
+   "name": "Hisense ULED 65 inches U79S PRO (2026)",
+   "price": 949.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/979162/hisense-uled-65-inches-u79s-pro-2026.html",
+   "bundle": false
+  }
+ ],
+ "disappeared_since_last_scan": [],
+ "qualified": [
+  {
+   "id": "980691",
+   "name": "Sony Bravia 9 II True RGB 65 inches (2026)",
+   "price": 3799.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/980691/sony-bravia-9-ii-true-rgb-65-inches-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981675",
+   "name": "Philips Ambilight 65\" OLED951 (2026)",
+   "price": 2919.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/981675/philips-ambilight-65-oled951-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978717",
+   "name": "Samsung OLED 65\" S99H (2026)",
+   "price": 2499.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/978717/samsung-oled-65-s99h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978736",
+   "name": "Samsung Micro RGB 65\" R95H (2026)",
+   "price": 2399.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978736/samsung-micro-rgb-65-r95h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978721",
+   "name": "Samsung OLED 65 inches S95H (2026)",
+   "price": 2199.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978721/samsung-oled-65-inches-s95h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977591",
+   "name": "LG OLED evo 65 inches G6 (2026)",
+   "price": 2199.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977591/lg-oled-evo-65-inches-g6-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "980696",
+   "name": "Sony BRAVIA 7 II True RGB 65 inches (2026)",
+   "price": 1999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/980696/sony-bravia-7-ii-true-rgb-65-inches-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981672",
+   "name": "Philips Ambilight 65 inches OLED811 (2026)",
+   "price": 1799.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/981672/philips-ambilight-65-inches-oled811-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977596",
+   "name": "LG OLED EVO 65 inches C6 (2026)",
+   "price": 1749.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977596/lg-oled-evo-65-inches-c6-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978726",
+   "name": "Samsung OLED 65 inches S90H (2026)",
+   "price": 1699.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/978726/samsung-oled-65-inches-s90h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978782",
+   "name": "Samsung 65\" The Frame Pro (2026)",
+   "price": 1599.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978782/samsung-65-the-frame-pro-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "983704",
+   "name": "Sony Bravia 6 65\" OLED (2026)",
+   "price": 1599.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/983704/sony-bravia-6-65-oled-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "979166",
+   "name": "Hisense RGB Mini-LED 65 inches UR9S (2026)",
+   "price": 1499.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/979166/hisense-rgb-mini-led-65-inches-ur9s-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978731",
+   "name": "Samsung OLED 65 inches S83H (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978731/samsung-oled-65-inches-s83h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978740",
+   "name": "Samsung Micro RGB 65 inches R85H (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978740/samsung-micro-rgb-65-inches-r85h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977602",
+   "name": "LG OLED 65 inches B6 (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977602/lg-oled-65-inches-b6-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981894",
+   "name": "LG QNED Gallery TV 65 inches LX7 (2026)",
+   "price": 1299.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/981894/lg-qned-gallery-tv-65-inches-lx7-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977606",
+   "name": "LG RGB Mini-LED 65 inches MRGB86 (2026)",
+   "price": 1199.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977606/lg-rgb-mini-led-65-inches-mrgb86-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981667",
+   "name": "Philips Ambilight 65 inches OLED761 (2026)",
+   "price": 1199.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/981667/philips-ambilight-65-inches-oled761-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "979173",
+   "name": "Hisense RGB Mini-LED 65 inches UR8S (2026)",
+   "price": 1189.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/979173/hisense-rgb-mini-led-65-inches-ur8s-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "979178",
+   "name": "Hisense QLED 65 inches S7S (2026)",
+   "price": 1099.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/979178/hisense-qled-65-inches-s7s-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978446",
+   "name": "TCL SQD Mini-LED 65 inches C89L (2026)",
+   "price": 1099.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/978446/tcl-sqd-mini-led-65-inches-c89l-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978759",
+   "name": "Samsung Neo QLED 65 inches QN80H (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978759/samsung-neo-qled-65-inches-qn80h-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977610",
+   "name": "LG Mini-LED 65 inches QNED93 (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977610/lg-mini-led-65-inches-qned93-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "981662",
+   "name": "Philips Ambilight 65\" PQS9001 (2026)",
+   "price": 999.0,
+   "availability": "OutOfStock",
+   "url": "https://www.coolblue.be/en/product/981662/philips-ambilight-65-pqs9001-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978462",
+   "name": "TCL QD Mini LED 65\" A400 Pro (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978462/tcl-qd-mini-led-65-a400-pro-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "978451",
+   "name": "TCL RGB Mini-LED 65 inches RM7L (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/978451/tcl-rgb-mini-led-65-inches-rm7l-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977095",
+   "name": "Sony BRAVIA 3 II LED 65 inches (2026)",
+   "price": 999.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977095/sony-bravia-3-ii-led-65-inches-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "977614",
+   "name": "LG Mini-LED 65 inches QNED85 (2026)",
+   "price": 949.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/977614/lg-mini-led-65-inches-qned85-2026.html",
+   "bundle": false
+  },
+  {
+   "id": "979162",
+   "name": "Hisense ULED 65 inches U79S PRO (2026)",
+   "price": 949.0,
+   "availability": "InStock",
+   "url": "https://www.coolblue.be/en/product/979162/hisense-uled-65-inches-u79s-pro-2026.html",
+   "bundle": false
+  }
+ ]
+}

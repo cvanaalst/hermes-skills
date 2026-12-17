@@ -1,0 +1,25 @@
+# 65" candidate scan 2026-W48 · 2026-11-28 13:25 UTC
+# 565 products seen, 111 at 65 inch, 30 above € 900; tracked in listing: 9
+# previous scan: 2026-11-28T1323.json
+
+PENDING  €  2399 InStock     978736 Samsung Micro RGB 65" R95H (2026)
+PENDING  €  2199 InStock     978721 Samsung OLED 65 inches S95H (2026)
+PENDING  €  1999 InStock     980696 Sony BRAVIA 7 II True RGB 65 inches (2026)
+PENDING  €  1599 InStock     978782 Samsung 65" The Frame Pro (2026)
+PENDING  €  1599 InStock     983704 Sony Bravia 6 65" OLED (2026)
+PENDING  €  1299 InStock     978731 Samsung OLED 65 inches S83H (2026)
+PENDING  €  1299 InStock     978740 Samsung Micro RGB 65 inches R85H (2026)
+PENDING  €  1299 InStock     977602 LG OLED 65 inches B6 (2026)
+PENDING  €  1299 InStock     981894 LG QNED Gallery TV 65 inches LX7 (2026)
+PENDING  €  1199 InStock     977606 LG RGB Mini-LED 65 inches MRGB86 (2026)
+PENDING  €  1199 InStock     981667 Philips Ambilight 65 inches OLED761 (2026)
+PENDING  €  1189 InStock     979173 Hisense RGB Mini-LED 65 inches UR8S (2026)
+PENDING  €  1099 InStock     979178 Hisense QLED 65 inches S7S (2026)
+PENDING  €   999 InStock     978759 Samsung Neo QLED 65 inches QN80H (2026)
+PENDING  €   999 InStock     977610 LG Mini-LED 65 inches QNED93 (2026)
+PENDING  €   999 OutOfStock  981662 Philips Ambilight 65" PQS9001 (2026)
+PENDING  €   999 InStock     978462 TCL QD Mini LED 65" A400 Pro (2026)
+PENDING  €   999 InStock     978451 TCL RGB Mini-LED 65 inches RM7L (2026)
+PENDING  €   999 InStock     977095 Sony BRAVIA 3 II LED 65 inches (2026)
+PENDING  €   949 InStock     977614 LG Mini-LED 65 inches QNED85 (2026)
+PENDING  €   949 InStock     979162 Hisense ULED 65 inches U79S PRO (2026)

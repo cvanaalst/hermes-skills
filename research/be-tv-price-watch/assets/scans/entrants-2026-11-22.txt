@@ -1,0 +1,93 @@
+already tracked ids: 10
+[samsung p1] items: 22
+[samsung p2] items: 22
+[samsung p3] items: 22
+[samsung p4] items: 22
+[samsung p5] items: 22
+[lg p1] items: 22
+[lg p2] items: 22
+[lg p3] items: 22
+[lg p4] items: 22
+[lg p5] items: 22
+[philips p1] items: 22
+[philips p2] items: 14
+[philips p3] stop: HTTPError
+[hisense p1] items: 22
+[hisense p2] items: 22
+[hisense p3] items: 5
+[hisense p4] stop: HTTPError
+[tcl p1] items: 22
+[tcl p2] items: 22
+[tcl p3] items: 22
+[tcl p4] items: 22
+[tcl p5] items: 22
+[sony p1] items: 22
+[sony p2] items: 22
+[sony p3] items: 22
+[sony p4] items: 21
+[sony p5] stop: HTTPError
+products seen: 502
+NEW? 985332 €4,349 Sony Bravia 9 II True RGB 65" (2026) + Sony Bravia Theater Bar 9 https://www.coolblue.be/en/product/985332/sony-bravia-9-ii-true-rgb-65-2026-sony-bravia-theater-bar-9.html
+NEW? 985331 €4,229 Sony Bravia 9 II True RGB 65" (2026) + Sony Bravia Theater Bar 7+S https://www.coolblue.be/en/product/985331/sony-bravia-9-ii-true-rgb-65-2026-sony-bravia-theater-bar-7-s.html
+NEW? 985330 €4,079 Sony Bravia 9 II True RGB 65" (2026) + Sony Bravia Theatre System 6 Black https://www.coolblue.be/en/product/985330/sony-bravia-9-ii-true-rgb-65-2026-sony-bravia-theatre-system-6-black.html
+NEW? 985918 €2,879 LG OLED 65" G6 (2026) + LG Sound Suite H7 https://www.coolblue.be/en/product/985918/lg-oled-65-g6-2026-lg-sound-suite-h7.html
+NEW? 984767 €2,669 Samsung OLED 65" S95H (2026) + Samsung HW-Q930H (2026) https://www.coolblue.be/en/product/984767/samsung-oled-65-s95h-2026-samsung-hw-q930h-2026.html
+NEW? 981171 €2,659 Samsung OLED 65 inches S99H (2026) + Samsung HW-Q930H (2026) https://www.coolblue.be/en/product/981171/samsung-oled-65-inches-s99h-2026-samsung-hw-q930h-2026.html
+NEW? 981190 €2,579 Samsung Micro RGB 65 inches R95H (2026) + Samsung HW-Q930H (2026) https://www.coolblue.be/en/product/981190/samsung-micro-rgb-65-inches-r95h-2026-samsung-hw-q930h-2026.html
+NEW? 981170 €2,579 Samsung OLED 65" S99H (2026) + Samsung HW-QS90H (2026) https://www.coolblue.be/en/product/981170/samsung-oled-65-s99h-2026-samsung-hw-qs90h-2026.html
+NEW? 981189 €2,489 Samsung Micro RGB 65 inches R95H (2026) + Samsung HW-QS90H (2026) https://www.coolblue.be/en/product/981189/samsung-micro-rgb-65-inches-r95h-2026-samsung-hw-qs90h-2026.html
+NEW? 985891 €2,479 LG OLED 65" C6 (2026) + LG Sound Suite H7 https://www.coolblue.be/en/product/985891/lg-oled-65-c6-2026-lg-sound-suite-h7.html
+NEW? 985917 €2,479 LG OLED 65" G6 (2026) + LG DSC9S https://www.coolblue.be/en/product/985917/lg-oled-65-g6-2026-lg-dsc9s.html
+NEW? 984766 €2,469 Samsung OLED 65" S95H (2026) + Samsung HW-QS90H (2026) https://www.coolblue.be/en/product/984766/samsung-oled-65-s95h-2026-samsung-hw-qs90h-2026.html
+NEW? 985916 €2,419 LG OLED 65" G6 (2026) + LG DS80TR https://www.coolblue.be/en/product/985916/lg-oled-65-g6-2026-lg-ds80tr.html
+NEW? 978736 €2,399 Samsung Micro RGB 65" R95H (2026) https://www.coolblue.be/en/product/978736/samsung-micro-rgb-65-r95h-2026.html
+NEW? 984593 €2,389 Sony Bravia 7 II True RGB 65" (2026) + Sony Bravia Theater Bar 7+S https://www.coolblue.be/en/product/984593/sony-bravia-7-ii-true-rgb-65-2026-sony-bravia-theater-bar-7-s.html
+NEW? 984592 €2,259 Sony Bravia 7 II True RGB 65" (2026) + Sony Bravia Theatre System 6 Black https://www.coolblue.be/en/product/984592/sony-bravia-7-ii-true-rgb-65-2026-sony-bravia-theatre-system-6-black.html
+NEW? 984591 €2,219 Sony Bravia 7 II True RGB 65" (2026) + Sony Bravia Theatre Bar 6 Black https://www.coolblue.be/en/product/984591/sony-bravia-7-ii-true-rgb-65-2026-sony-bravia-theatre-bar-6-black.html
+NEW? 978721 €2,199 Samsung OLED 65 inches S95H (2026) https://www.coolblue.be/en/product/978721/samsung-oled-65-inches-s95h-2026.html
+NEW? 981165 €2,119 Samsung OLED 65 inches S90H (2026) + Samsung HW-QS90H (2026) https://www.coolblue.be/en/product/981165/samsung-oled-65-inches-s90h-2026-samsung-hw-qs90h-2026.html
+NEW? 985890 €2,069 LG OLED 65" C6 (2026) + LG DSC9S https://www.coolblue.be/en/product/985890/lg-oled-65-c6-2026-lg-dsc9s.html
+NEW? 980696 €1,999 Sony BRAVIA 7 II True RGB 65 inches (2026) https://www.coolblue.be/en/product/980696/sony-bravia-7-ii-true-rgb-65-inches-2026.html
+NEW? 987517 €1,999 Sony Bravia 6 65" OLED (2026) + Sony Bravia Theater Bar 7+S https://www.coolblue.be/en/product/987517/sony-bravia-6-65-oled-2026-sony-bravia-theater-bar-7-s.html
+NEW? 985889 €1,939 LG OLED 65" C6 (2026) + LG DS70TR https://www.coolblue.be/en/product/985889/lg-oled-65-c6-2026-lg-ds70tr.html
+NEW? 987516 €1,869 Sony Bravia 6 65" OLED (2026) + Sony Bravia Theatre System 6 Black https://www.coolblue.be/en/product/987516/sony-bravia-6-65-oled-2026-sony-bravia-theatre-system-6-black.html
+NEW? 987515 €1,819 Sony Bravia 6 65" OLED (2026) + Sony Bravia Theatre Bar 6 Black https://www.coolblue.be/en/product/987515/sony-bravia-6-65-oled-2026-sony-bravia-theatre-bar-6-black.html
+NEW? 981686 €1,699 Samsung 65 inches The Frame Pro (2026) + Samsung HW-S800D Black (2024) https://www.coolblue.be/en/product/981686/samsung-65-inches-the-frame-pro-2026-samsung-hw-s800d-black-2024.html
+NEW? 978782 €1,699 Samsung 65" The Frame Pro (2026) https://www.coolblue.be/en/product/978782/samsung-65-the-frame-pro-2026.html
+NEW? 983704 €1,599 Sony Bravia 6 65" OLED (2026) https://www.coolblue.be/en/product/983704/sony-bravia-6-65-oled-2026.html
+NEW? 985252 €1,529 LG OLED 65" B6 (2026) + LG DS70TR https://www.coolblue.be/en/product/985252/lg-oled-65-b6-2026-lg-ds70tr.html
+NEW? 983188 €1,369 Samsung OLED 65 inches S83H (2026) + Samsung HW-QS700F (2025) https://www.coolblue.be/en/product/983188/samsung-oled-65-inches-s83h-2026-samsung-hw-qs700f-2025.html
+NEW? 978731 €1,299 Samsung OLED 65 inches S83H (2026) https://www.coolblue.be/en/product/978731/samsung-oled-65-inches-s83h-2026.html
+NEW? 978740 €1,299 Samsung Micro RGB 65 inches R85H (2026) https://www.coolblue.be/en/product/978740/samsung-micro-rgb-65-inches-r85h-2026.html
+NEW? 981894 €1,299 LG QNED Gallery TV 65 inches LX7 (2026) https://www.coolblue.be/en/product/981894/lg-qned-gallery-tv-65-inches-lx7-2026.html
+NEW? 977602 €1,299 LG OLED 65 inches B6 (2026) https://www.coolblue.be/en/product/977602/lg-oled-65-inches-b6-2026.html
+NEW? 987283 €1,289 TCL SQD Mini LED 65" 80L (2026) + TCL Q75K https://www.coolblue.be/en/product/987283/tcl-sqd-mini-led-65-80l-2026-tcl-q75k.html
+NEW? 983187 €1,279 Samsung OLED 65" S83H (2026) + Samsung HW-S60D Black (2024) https://www.coolblue.be/en/product/983187/samsung-oled-65-s83h-2026-samsung-hw-s60d-black-2024.html
+NEW? 986103 €1,259 LG Mini LED 65" QNED93 (2026) + LG DS70TR https://www.coolblue.be/en/product/986103/lg-mini-led-65-qned93-2026-lg-ds70tr.html
+NEW? 983488 €1,259 Sony Bravia 3 II Led 65 inches (2026) + Sony Bravia Theatre System 6 Black https://www.coolblue.be/en/product/983488/sony-bravia-3-ii-led-65-inches-2026-sony-bravia-theatre-system-6-black.html
+NEW? 987598 €1,239 TCL SQD Mini LED 65" C89L (2026) + TCL A65K https://www.coolblue.be/en/product/987598/tcl-sqd-mini-led-65-c89l-2026-tcl-a65k.html
+NEW? 981691 €1,209 Samsung Neo QLED 65 inches QN80H (2026) + Samsung HW-QS700F (2025) https://www.coolblue.be/en/product/981691/samsung-neo-qled-65-inches-qn80h-2026-samsung-hw-qs700f-2025.html
+NEW? 977606 €1,199 LG RGB Mini-LED 65 inches MRGB86 (2026) https://www.coolblue.be/en/product/977606/lg-rgb-mini-led-65-inches-mrgb86-2026.html
+NEW? 981667 €1,199 Philips Ambilight 65 inches OLED761 (2026) https://www.coolblue.be/en/product/981667/philips-ambilight-65-inches-oled761-2026.html
+NEW? 979178 €1,199 Hisense QLED 65 inches S7S (2026) https://www.coolblue.be/en/product/979178/hisense-qled-65-inches-s7s-2026.html
+NEW? 983487 €1,199 Sony Bravia 3 II Led 65 inches (2026) + Sony Bravia Theatre Bar 6 Black https://www.coolblue.be/en/product/983487/sony-bravia-3-ii-led-65-inches-2026-sony-bravia-theatre-bar-6-black.html
+NEW? 979173 €1,189 Hisense RGB Mini-LED 65 inches UR8S (2026) https://www.coolblue.be/en/product/979173/hisense-rgb-mini-led-65-inches-ur8s-2026.html
+NEW? 983486 €1,159 Sony BRAVIA 3 II LED 65 inches (2026) + Sony HT-S2000 Black https://www.coolblue.be/en/product/983486/sony-bravia-3-ii-led-65-inches-2026-sony-ht-s2000-black.html
+NEW? 987674 €1,149 TCL QD Mini LED 65" A400 Pro (2026) + TCL A65K https://www.coolblue.be/en/product/987674/tcl-qd-mini-led-65-a400-pro-2026-tcl-a65k.html
+NEW? 981690 €1,119 Samsung Neo QLED 65 inches QN80H (2026) + Samsung HW-S60D Black (2024) https://www.coolblue.be/en/product/981690/samsung-neo-qled-65-inches-qn80h-2026-samsung-hw-s60d-black-2024.html
+NEW? 986396 €1,079 LG Mini LED 65" QNED85 (2026) + LG DS60TR https://www.coolblue.be/en/product/986396/lg-mini-led-65-qned85-2026-lg-ds60tr.html
+NEW? 987672 €1,069 TCL QD Mini LED 65" A400 Pro (2026) + TCL S60K https://www.coolblue.be/en/product/987672/tcl-qd-mini-led-65-a400-pro-2026-tcl-s60k.html
+NEW? 983457 €1,059 Samsung Mini-LED 65 inches M83H (2026) + Samsung HW-QS700F (2025) https://www.coolblue.be/en/product/983457/samsung-mini-led-65-inches-m83h-2026-samsung-hw-qs700f-2025.html
+NEW? 978759 €999 Samsung Neo QLED 65 inches QN80H (2026) https://www.coolblue.be/en/product/978759/samsung-neo-qled-65-inches-qn80h-2026.html
+NEW? 977610 €999 LG Mini-LED 65 inches QNED93 (2026) https://www.coolblue.be/en/product/977610/lg-mini-led-65-inches-qned93-2026.html
+NEW? 981662 €999 Philips Ambilight 65" PQS9001 (2026) https://www.coolblue.be/en/product/981662/philips-ambilight-65-pqs9001-2026.html
+NEW? 978462 €999 TCL QD Mini LED 65" A400 Pro (2026) https://www.coolblue.be/en/product/978462/tcl-qd-mini-led-65-a400-pro-2026.html
+NEW? 978451 €999 TCL RGB Mini-LED 65 inches RM7L (2026) https://www.coolblue.be/en/product/978451/tcl-rgb-mini-led-65-inches-rm7l-2026.html
+NEW? 977095 €999 Sony BRAVIA 3 II LED 65 inches (2026) https://www.coolblue.be/en/product/977095/sony-bravia-3-ii-led-65-inches-2026.html
+NEW? 987281 €971 TCL SQD Mini LED 65" 80L (2026) + TCL S60K https://www.coolblue.be/en/product/987281/tcl-sqd-mini-led-65-80l-2026-tcl-s60k.html
+NEW? 977614 €949 LG Mini-LED 65 inches QNED85 (2026) https://www.coolblue.be/en/product/977614/lg-mini-led-65-inches-qned85-2026.html
+NEW? 979162 €949 Hisense ULED 65 inches U79S PRO (2026) https://www.coolblue.be/en/product/979162/hisense-uled-65-inches-u79s-pro-2026.html
+NEW? 983182 €925 Sony Bravia 2 II Led 65" (2026) + Sony HT-SF150 https://www.coolblue.be/en/product/983182/sony-bravia-2-ii-led-65-2026-sony-ht-sf150.html
+NEW? 986661 €909 LG Mini LED 65" QNED71 (2026) + LG DS70TR https://www.coolblue.be/en/product/986661/lg-mini-led-65-qned71-2026-lg-ds70tr.html
+NEW? 987500 €902 TCL QD Mini LED 65" C69K Pro (2026) + TCL A65K https://www.coolblue.be/en/product/987500/tcl-qd-mini-led-65-c69k-pro-2026-tcl-a65k.html
+65" >=900 total: 72 | not yet tracked: 63
