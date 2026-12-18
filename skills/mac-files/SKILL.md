@@ -41,7 +41,8 @@ related_skills: [macos-disk-usage, apple-photos, obsidian]
    - default: Spotlight on the Mac (plus a `find` fallback when few hits) — fast, ~0.2 s
    - `--nas`: also search the **mounted** NAS shares with `find` (depth 2 by default)
    - `--mount photo,music`: mount a share on demand (`open -g smb://…`, keychain, 10–20 s), then search it
-   - `--depth N` (NAS depth; raise to 4+ only for a narrow subfolder — deep `find` on the 5.8 TB share times out)
+   - `--depth N` (NAS depth; TV/movie episodes sit 3–4 levels down on `video` → `--nas --depth 4` costs ~1 s;
+     `photo` at depth 3 takes ~10 s and depth 4 times out — keep `photo` at depth 2)
    - `--local-only`, `--nas-only`, `--deep` (forces `find` on the Mac for unindexed spots), `--reveal` (Finder)
 3. **Report** the top hits (size, date, path), newest first; local section then NAS section.
    If nothing matched, say where you looked and what you pruned (depth, extension), then
