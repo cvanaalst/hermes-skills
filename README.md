@@ -27,6 +27,7 @@ Category folder / skill folder / `SKILL.md` — the same shape Hermes uses in a 
 | `research/be-tv-price-watch` | research | Belgian TV price watch (one-off — to be merged into product-watch) |
 | `research/qwen4-mlx-watch` | research | Local-model release watch (one-off — same) |
 | `travel/trip-planning` | trip-planner (Atlas) | End-to-end trip planning procedure |
+| `travel/trip-tracker` | trip-planner (Atlas) | Cross-trip register + weekly Monday review (change diff, price checks only for unbooked items, one-shot deadline/check-in reminders, PDF build + keep-newest-5 rotation) |
 | `mac-files` | local Mac Hermes | Find files on the Mac and the NAS shares (Spotlight + find, SMB mounts) — backup copy; installed locally |
 
 ## Adding a skill
