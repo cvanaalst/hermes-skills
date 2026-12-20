@@ -119,14 +119,40 @@ def parse_export(path: Path) -> tuple[dict[str, dict], dict]:
     return out, meta
 
 
+def _lead_clipped(rec: dict, base: dict) -> bool:
+    """True when an export's first day is a fragment cut by the range start.
+
+    The exporter starts its range mid-day, so the leading date can arrive with a
+    sliver of sleep (bedtime == wake_time 16 min apart), a collapsed HRV spread
+    and a fraction of the day's steps. Non-null merge would overwrite the full
+    record an earlier export already stored for that date.
+    """
+    a, b = rec.get("sleep_asleep_h"), base.get("sleep_asleep_h")
+    if a is not None and b and a < 1.0 and b > 3.0:
+        return True
+    hmax, hmin = rec.get("hrv_max"), rec.get("hrv_min")
+    bmax, bmin = base.get("hrv_max"), base.get("hrv_min")
+    if None not in (hmax, hmin, bmax, bmin) and (hmax - hmin) < 1.0 and (bmax - bmin) > 5.0:
+        return True
+    s, bs = rec.get("steps"), base.get("steps")
+    if s is not None and bs and s < 0.5 * bs:
+        return True
+    return False
+
+
 def cmd_import(args) -> None:
     path = Path(args.path)
     if not path.is_file():
         raise SystemExit(f"no such file: {path}")
     new, meta = parse_export(path)
     rows = load_daily()
+    lead = (meta.get("range") or {}).get("start")
+    skipped_lead = []
     for d, rec in new.items():
         base = rows.get(d, {"date": d})
+        if d == lead and d in rows and _lead_clipped(rec, base):
+            skipped_lead.append(d)
+            continue
         for k, v in rec.items():
             if v is not None and v != "":
                 base[k] = v
@@ -136,9 +162,10 @@ def cmd_import(args) -> None:
     (DATA / "last_import.json").write_text(json.dumps({
         **meta, "file": path.name,
         "imported_at": datetime.now().isoformat(timespec="seconds"),
-        "days": len(new)}, indent=2) + "\n")
+        "days": len(new), "skipped_leading_partial": skipped_lead}, indent=2) + "\n")
     print(json.dumps({"file": path.name, "preset": meta["preset"], "range": meta["range"],
                       "days_in_export": len(new), "days_in_store": len(rows),
+                      "skipped_leading_partial": skipped_lead,
                       "sections": meta["sections"]}, indent=2))
 
 

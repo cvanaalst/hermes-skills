@@ -107,6 +107,30 @@ retried; two consecutive non-success attempts auto-block it (`--failure-limit 2`
   `hermes kanban complete <id> --result "what happened" --summary "one line"`.
 - Archive finished tasks so the board stays readable: `hermes kanban archive <id>`.
 
+## 4b. Unblocking a `needs_input` worker
+
+A worker that finishes its part but lacks one external thing ends `blocked`
+(`kind: needs_input`, the full report is a comment; `hermes kanban show <id>` prints the
+reason and how long it has sat). Plain `ls` shows only `blocked`, so a finished-but-blocked
+task reads like nothing happened — sweep `hermes kanban ls` for `blocked` before telling
+Chris there is no open work.
+
+Resolve it by supplying what the worker asked for, then record it and close:
+
+```bash
+hermes kanban comment <id> --author default "Unblocked: <what was done, with handles>"
+hermes kanban complete <id> --result "<what was done, where it landed>" --summary "<one line>"
+```
+
+- `complete` refuses a task with no evidence: `cannot complete <id>: completion blocked:
+  t_… has no result or summary evidence`. A comment alone does not count — pass `--result`.
+- Swallow neither half: verify the unblocked artifact yourself (push refs, tests, live
+  endpoint) before completing, and say what you verified.
+- Do not re-dispatch the worker cold for something you can supply; and if the missing
+  input is one only Chris can give, hand him the single concrete step and leave it blocked.
+- Common case — "repo has no git remote, branch committed but cannot push": see
+  `references/unblocking-needs-input.md`.
+
 ## 5. Report to Chris
 
 One line: what was handed to whom, the task id, and where it stands. Example:

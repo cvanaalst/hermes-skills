@@ -72,7 +72,24 @@ See `references/vault-sports-log.md` for the agreed layout, schema and daily-syn
 
 ## Sports-health vault log (daily job)
 
-A daily job (`30 5 * * *` Europe/Brussels, job id `d39f1f82f240`) mirrors every session into the Obsidian vault. `scripts/strava_sync.py` is the whole pipeline; it never writes the vault directly.
+A daily job (`30 5 * * *` Europe/Brussels, job id `1e62667f894f`, **no_agent** script job:
+`$HERMES_HOME/scripts/strava_incremental.py`) mirrors new sessions into the Obsidian vault. It runs
+`sync --days 7` → if `changed > 0` renders → `publish --only <changed months> <years> overview`;
+no change = no stdout = nothing delivered. `scripts/strava_sync.py` is the whole pipeline; it never
+writes the vault directly.
+
+**Incremental only.** The 2016→ store seed (`backfill`, `seed_from_vault.py`, the vault CSV) was a
+one-off and must not be run again — it costs a full-history API sweep and a full re-render.
+`sync --days N` never looks further back than newest-in-store minus (N+3) days.
+
+**Never pass `--prune` to `sync` in the daily job.** In `strava_sync.py` `--prune` is not "also drop
+deleted activities": it re-points the window at the OLDEST record in the store, i.e. a full-history
+re-fetch (3334 activities, 17 pages, 3306 `changed`). The daily script therefore calls plain
+`sync --days 7`.
+
+After a sync that adds a session on a day already in the health store, the health notes'
+`Sessions / Load` columns go stale until the next health export is imported and re-rendered
+(`health_trends.py render` + filtered `publish`).
 
 ```
 S="$HERMES_HOME/skills/strava-metrics/scripts/strava_sync.py"
@@ -96,7 +113,7 @@ Rules that keep it correct:
 - **`start_date_local` ends in a bogus `Z`** — it is local wall-clock. Strip it; never convert to UTC or sessions shift by 1–2 h around midnight rows.
 - **No-op means no writes.** If `sync` reports `changed: 0` and `pruned: 0`, stop before render/publish — otherwise the job rewrites 40 files and commits noise every morning.
 - **Publish reuses the existing inbox note** for the same target instead of adding a new stamped one, so an unconsumed note from a failed run cannot pile up. `skipped_identical` is the expected second-run output.
-- **CSV targets need the patched applier.** `apply_proposed_notes.py` refuses bodies that do not look like a note; the coach-profile copy accepts non-`.md` targets (data files). The default profile's copy at `/opt/data/skills/` is unpatched, which is why the sync job consolidates with its own copy at 05:30 rather than relying on the 07:00 job.
+- **CSV targets need the patched applier.** `apply_proposed_notes.py` refuses bodies that do not look like a note; the coach-profile copy accepts non-`.md` targets (data files). The default profile's copy at `/opt/data/skills/` is unpatched. The applier is not a script you run yourself from the coach profile: `publish` writes dated notes into `/opt/data/obsidian-vault/inbox/hermes/` (untracked in the vault repo) and the daily `Daily vault consolidation` cron job in `/opt/data/cron/jobs.json` (08:00 Europe/Brussels) reads them and merges — so after publish, verify the files are there and tell Chris the notes land at the next consolidation run instead of writing `memory/` directly or committing the vault.
 - **`## Notes` is preserved.** Renderers read the existing vault note and re-emit that section verbatim; put any hand-written text there, never in the tables.
 - Verify a backfill against the API's own count and against the sum of the month-note `sessions:` frontmatter values — both must match the store's record count.
 - **Grep the rendered file for its section headings after editing the renderer.** A stray string literal left by a patch (`"", "## Data files", ""` as loose expression statements instead of `lines += [...]`) is valid Python, passes lint and exits 0, yet silently drops a whole section from every note. Read the staged note, do not trust the exit code.
@@ -108,6 +125,8 @@ Rules that keep it correct:
 
 ## Rules
 
+- **Check the newest row's date before answering "last N activities".** `activities --days N` does not always return the newest sessions on the first call — the same command can come back with a shorter, older tail and still print a full count line. Re-run (a `--days 7` call is cheap) and cross-check the days against the Apple Health export's `workouts` list, which is an independent second witness of the same sessions; if they disagree Strava is authority.
+- **`activities` reads live and does not write the local store — seed it before anything that joins against it.** `$HERMES_HOME/data/strava/activities.jsonl` exists only after `strava_sync.py` has run, and in this profile it is absent by default, so `health_trends.py report`'s sess/load columns and its load-ratio flag read 0 for every day and no load gate can fire. Fix it once: `$PY $HERMES_HOME/skills/strava-metrics/scripts/strava_sync.py backfill --from <first day needed> --to <today>` (one API call per ~200 activities, upserts by id, safe to re-run), then the health join works and a published note no longer contradicts the training log. Fall back to summing minutes from `activities --days 28` (7-day minutes / (28-day total / 4)) only if the sync cannot run, and say the note's load columns are empty.
 - **Read the activity titles, not just the columns.** Chris labels sessions with context the numbers cannot carry — illness gaps, "first session back", which coach's block it belongs to. Those words are the only illness/injury signal Strava holds, so quote them when they explain a gap or an HR outlier.
 - Cite the numbers you used (dates, distances, HR) so Chris can check them.
 - Strava `suffer_score` / relative effort is a load proxy, not a medical measurement.

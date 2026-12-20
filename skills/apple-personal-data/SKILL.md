@@ -18,6 +18,7 @@ metadata:
 - "who is related to whom", family overview, family diagram, "do I know X" → see source hierarchy below.
 - "what's on my agenda / planning this week / any long entries" — this profile's agenda is the **Apple/iCloud calendar**, never the Google token (no calendar scope).
 - Any read of Chris's macOS Contacts or Calendar.app.
+- Photos of people/places/events (PhotoCat catalogue on the Mac, Apple Photos) → the `photo-search` skill, not this one.
 
 ## Source hierarchy — pick the right one first
 
@@ -46,6 +47,7 @@ metadata:
   normal, not a failure.
 - Read-only by default. An event written through Calendar.app is a real change to
   his calendar — confirm the slot first, like any other calendar write.
+- **In a scheduled cron run the Mac bridge is not reachable**: `terminal(..., device="user")`, `execute_code` and heredoc / `-c` terminal commands are blocked (no user present to approve), so an AppleScript calendar read fails and the brief arrives with a "Mac bridge unavailable" note. Cron routines must read the four calendars bridge-free — see 'Bridge-free read for cron' below — and must never invent the day when a source fails.
 
 ## Contacts.app
 
@@ -122,6 +124,22 @@ calendars (Depth 1), then REPORT `calendar-query` with a time-range.
   reads back as 10:00.
 - A full week across the four VEVENT calendars takes ~7 s (vs ~40 s per calendar
   through AppleScript) and needs no Mac awake.
+
+### Bridge-free read for cron (the four agenda calendars)
+
+One plain command covers three of the four, then the connector covers the fourth:
+
+1. `python $HERMES_HOME/scripts/agenda.py --start YYYY-MM-DD --end YYYY-MM-DD` — Europe/Brussels days, end exclusive; prints `when [calendar] summary · location`. It combines:
+   - iCloud CalDAV: **Prive** and **Family (+ Cecile)** (via `scripts/icloud_cal.py`);
+   - **Strive training**: a *subscribed* ICS feed, not a CalDAV calendar — its resourcetype is `collection/subscribed` (no `c:calendar`), so `icloud_cal.py list-calendars` skips it and REPORT returns nothing. The feed URL lives in `credentials/icloud.env` as `STRIVE_FEED_URL` (`https://api.boxedin.be/web/strive/calendar-feed/<id>.ics`; original found in the Mac Calendar sqlite `subcal_url`). Events are labelled "Crossfit".
+2. **chris.van.aalst@gmail.com** — the googlecalendar connector, `connectors__googlecalendar__EVENTS_LIST` with `calendarId: "chris.van.aalst@gmail.com"`, `singleEvents: true`, `timeMin`/`timeMax` with a `+01:00` offset. `LIST_CALENDARS` shows only this one primary calendar.
+
+Verified 2026-12-18 against the bridge on 18–23 Dec: same events for Prive/Family; Strive feed matched the CrossFit sessions. In cron prefer this route over AppleScript even when the Mac is awake.
+
+When editing the cron jobs (`cronjob_manage action=update`):
+- The skill's name is **`apple-personal-data`** (the duplicate copy at `skills/apple-personal-data/` was archived 2026-12-20; a cron job that still names `productivity/apple-personal-data` will skip it with `Skill(s) not found and skipped` — the brief still runs, just without the skill loaded).
+- After changing a job, verify: `cronjob_manage action=run`, then read the newest file in `$HERMES_HOME/cron/output/<job_id>/` — its `## Response` section shows what was delivered and any warning lines (skipped skills, failed source). A run reports status `ok` even when a source failed and the answer says so.
+- A cron context has its own date; pass explicit `--start`/`--end` computed for Europe/Brussels.
 
 ## Graphical answers
 

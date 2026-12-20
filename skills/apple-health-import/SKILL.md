@@ -61,16 +61,55 @@ JSON, **daily aggregate**, widest preset that covers HRV + sleep. Say this expli
 - **`workouts.types` may be opaque** (`Activity 11` is a generic Apple activity type, not a name). Named types (Rowing, Walking) are reliable; anything else must be joined from Strava instead of trusted.
 - Import is idempotent by date: re-importing a wider range merges, and a later non-null value wins.
 - **Changing the parser requires deleting the store first.** Because the merge only overwrites non-null values, a re-import after a parse fix keeps the old wrong value and the fix looks like it did nothing. `rm $HERMES_HOME/data/health/daily.jsonl` and re-import from the export.
+- **An export's first day can be a fragment cut by the range start.** The exporter begins mid-day: the leading date arrives with a sliver of sleep (bedtime and wake 16 min apart), a collapsed HRV spread (min≈max) and a fraction of the day's steps. Non-null merge overwrites the full record an earlier export already stored for that date. `cmd_import` now skips that leading date when `_lead_clipped()` matches (sleep <1 h vs stored >3 h, HRV spread <1 ms vs stored >5 ms, or steps <0.5× stored) and reports it as `skipped_leading_partial`. Do not "fix" this by deleting the guard — the clipped 13 Dec row was 0.28 h of sleep against the stored 6.28 h.
 - **`wake_time` repeats `bedtime` on days with two sleep records.** Detect it as an impossible window (measured sleep+awake exceeding wake−bed by >2 h), then blank the wake time and set `sleep_window_flag: ambiguous` — print the flag in the CSV, never invent a time. Without this the note claims a 22-hour night.
 - **Sleep hours are not "in bed" hours.** `in_bed_hours` arrives null; `asleep_hours` is already net of awake time, so do not subtract `awake_hours` again.
 
+- **The store uses abbreviated keys — a guessed one returns `None` silently.** Read the mapping table in `references/export-schema.md` before hand-reading `daily.jsonl`: `rhr`, `hrv_ms`, `sleep_asleep_h`, `weight_kg`. A week-mean over a wrong key looks like a missing metric, not like a bug.
+
 Full JSON shape, per-section field map and the quirks of each section: `references/export-schema.md`.
+
+## Fresh-profile / history guard (check before every render)
+
+The local stores (`$HERMES_HOME/data/health/daily.jsonl`, `$HERMES_HOME/data/strava/activities.jsonl`)
+are not backed up from the vault. In a profile where they are missing, importing one
+31-day export and rendering will rebuild every month note from 31 days and shrink the
+9-year vault history. Before the first render in a profile, or whenever the vault CSV
+is longer than the store:
+
+```
+$PY $HERMES_HOME/skills/apple-health-import/scripts/seed_from_vault.py   # idempotent: fills gaps from vault CSVs
+$PY $S import --path <export.json>    # then the new export (non-null wins)
+```
+
+- **Verify the totals, not the exit code.** `health-overview.md` must say `N days stored`
+  equal to vault days + new days (e.g. 4366 → 4386), and the year-by-year table must
+  still hold all years; a single-year table means the store was too short.
+- **Steps/rhr must stay ints.** The CSV round-trip yields `12858.0` in every day row,
+  which diffs the whole vault for a formatting change only. `seed_from_vault.py` casts
+  integral floats for `steps`/`rhr`; if you seed by hand, normalise those keys.
+- **An empty Strava store renders `Sessions 0 / Load 0` on every row with no error.**
+  Backfill `strava_sync.py backfill --from <store start> --to today` (one API call) or
+  seed from the vault's `strava-all.csv`, then re-render and confirm the weekly table has
+  sessions/load before publishing.
+- **Rendering all months then `publish` emits one inbox note per month (145) even though
+  only 2 differ** (the rest differ only in `generated:`). Publish from a filtered staging
+  dir holding only the changed months + `health-overview.md` + `data/health-daily.csv`;
+  `publish` reuses the existing inbox note by slug, so a corrected re-run overwrites
+  rather than adding a new stamped note.
+- **Publishing is not landing.** The inbox notes are applied by the daily consolidation
+  job (08:00 Europe/Brussels, `/opt/data/cron/jobs.json` `Daily vault consolidation`);
+  until then `memory/sports-health/` still holds the previous version and the notes are
+  untracked in the vault repo. Nothing in the coach profile consolidates them on demand.
 
 ## Ingest mechanics
 
-- Drop the file anywhere readable and import it from there; `attachments/` under the profile and `data/health/incoming/` both work.
+- **A bare export with no question is a full pass.** Chris sending only the file means: import it, run `report` and `flags`, then answer with week-mean trends across the exported window, the gate verdict, which metrics the preset left out, and an offer to render/publish — do not ask what he wants first.
+- **A "0 sessions / 0 load" column or `flags` showing no load flag means the join is empty, not that training was absent.** `report`'s sess/load/min columns, the weekly table in the rendered note and `flags`' load-ratio check all join against `$HERMES_HOME/data/strava/activities.jsonl`, which does not exist in this profile until the Strava sync has run; the join then reads 0 for every day and the load flag can never fire. Fix it before trusting or publishing anything: `$PY $HERMES_HOME/skills/strava-metrics/scripts/strava_sync.py backfill --from <export start> --to <export end>` (one API call per ~200 activities), then re-run `render`. Check the rendered month note's Weekly table shows non-zero Sessions/Load before showing it to Chris — a published note claiming 0 sessions contradicts the Strava log. If backfill is unavailable, fall back to summing minutes from `strava.py activities --days 28` (7-day minutes / (28-day total / 4), >1.35 watch, >1.6 alert) and say the note's load columns are empty. Reconcile the export's `workouts` list against Strava by date as well — the two can disagree and Strava is authority.
+- Drop the file anywhere readable and import it from there; `attachments/` under the profile, `data/health/incoming/` and a Telegram document attachment path all work.
 - **A file saved by `root` is fine.** Ownership does not block a read at mode 644, and a `hermes`-owned directory lets you unlink it. Do not ask Chris to re-do the download as another user; check mode and directory first.
 - Render to a staging directory and show the user the rendered month note before publishing into `memory/sports-health/` — this pipeline goes through inbox notes and `consolidate-vault`'s applier, exactly like the Strava log, so a layout veto is cheap before the first push.
+- **`publish --out DIR` is the end of the job, not the middle of it.** It writes four dated notes into `/opt/data/obsidian-vault/inbox/hermes/` (one per target: month notes, `health-overview.md`, `data/health-daily.csv`) and prints `published` / `skipped_identical`. Those files are *untracked* in the vault repo and nothing applies them during your turn: no applier script exists in the coach profile; the daily `Daily vault consolidation` cron job (08:00 Europe/Brussels) reads the inbox and merges. So after publishing: confirm the four files exist with `git status --short` in the vault (they should show as `??`), do NOT write `memory/sports-health/` directly and do NOT commit the vault, and tell Chris the notes land at the next consolidation run while `memory/` still holds the previous version until then.
 - When editing `scripts/health_import.py`, follow the pipeline-edit rules in the `strava-metrics` skill (never rewrite a script with `open(p, "w").write(open(p).read())` — that empties it).
 
 ## Guardrail
