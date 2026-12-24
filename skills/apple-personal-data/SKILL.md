@@ -136,6 +136,18 @@ One plain command covers three of the four, then the connector covers the fourth
 
 Verified 2026-12-18 against the bridge on 18–23 Dec: same events for Prive/Family; Strive feed matched the CrossFit sessions. In cron prefer this route over AppleScript even when the Mac is awake.
 
+### Whose event is it — conflict rules (Chris's convention)
+
+- **Prive** is always Chris only. Nothing in it is ever Cecile's.
+- **Family (+ Cecile)** is a mixed calendar: the event **title** decides whose it is.
+  - title names **Cecile** only → Cecile's event: it does **not** conflict with anything in Prive, and two such events conflict only with each other.
+  - title names **Chris** only → Chris's event: conflicts like any Prive item.
+  - title names **neither** → shared, both of them: conflicts with Prive items and with any Family item.
+  - title names **both** → shared.
+- Name matching is a case-insensitive whole word on the title: `cecile`, `cécile` (accented form counts), `chris`. Not a substring — "Christine" or "Cecilia" is not a match.
+- Conflict checks across Family items: compare every pair whose Chris-scope overlaps (all except Cecile-only pairs).
+- Never demote a Cecile-only Family item into Chris's agenda, and never report it as a conflict with a Prive or shared item.
+
 When editing the cron jobs (`cronjob_manage action=update`):
 - The skill's name is **`apple-personal-data`** (the duplicate copy at `skills/apple-personal-data/` was archived 2026-12-20; a cron job that still names `productivity/apple-personal-data` will skip it with `Skill(s) not found and skipped` — the brief still runs, just without the skill loaded).
 - After changing a job, verify: `cronjob_manage action=run`, then read the newest file in `$HERMES_HOME/cron/output/<job_id>/` — its `## Response` section shows what was delivered and any warning lines (skipped skills, failed source). A run reports status `ok` even when a source failed and the answer says so.
