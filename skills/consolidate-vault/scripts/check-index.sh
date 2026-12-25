@@ -22,7 +22,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 # links: pooled from all index files; [[folder/name]], [[folder/name|alias]], [[folder/name#heading]]
 ( cd "$vault/memory" && find . -name 'index.md' -exec cat {} + ) \
   | grep -oE '\[\[[^]]+\]\]' \
-  | sed -e 's#^\[\[##' -e 's#\]\]$##' -e 's#|.*$##' -e 's##.*$##' -e 's#\.md$##' \
+  | sed -e 's/^\[\[//' -e 's/\]\]$//' -e 's/|.*$//' -e 's/#.*$//' -e 's/\.md$//' \
   | sed 's#^/##' | sort -u > "$tmp/links"
 
 files=$(wc -l < "$tmp/files" | tr -d ' ')
