@@ -44,13 +44,16 @@ def audit(vault: Path, stale_days: int) -> dict:
         return out
 
     # ---- notes and index links -------------------------------------------
+    # Index files are memory/index.md plus every folder sub-index (*/index.md,
+    # e.g. memory/sports-health/index.md); their wikilinks are pooled.
     note_paths = sorted(
         (str(p.relative_to(mem))[:-3].replace(os.sep, "/"), p)
         for p in mem.rglob("*.md")
-        if p.name != "index.md"
+        if p != index
     )
     notes = [k for k, _ in note_paths]
-    link_text = index.read_text(encoding="utf-8")
+    index_files = sorted(mem.rglob("index.md"))
+    link_text = "\n".join(p.read_text(encoding="utf-8") for p in index_files)
     links = sorted({strip_link(m) for m in WIKILINK.findall(link_text)} - {""})
     note_set, link_set = set(notes), set(links)
 

@@ -39,8 +39,8 @@ The script is stdlib-only and resolves the vault from `--vault`, else
 
 | Check | Meaning when it fires |
 |---|---|
-| `DEAD` (index link, no file) | `memory/index.md` links `[[x]]` but `memory/x.md` is gone — fix the index entry or restore the note |
-| `UNINDEXED` (file, no link) | a note exists that the index does not mention — it will never be found by an agent reading the index |
+| `DEAD` (index link, no file) | `memory/index.md` or a sub-index (`memory/*/index.md`, e.g. `memory/sports-health/index.md`) links `[[x]]` but `memory/x.md` is gone — fix the index entry or restore the note |
+| `UNINDEXED` (file, no link) | a note exists that no index file mentions — it will never be found by an agent reading the index (the checker pools `memory/index.md` + every `*/index.md` sub-index) |
 | `BROKEN` wikilinks inside notes | a note links `[[y]]` and no such note exists — usually a renamed note |
 | inbox backlog | notes older than `--stale-days` (default 3) in `inbox/{claude,hermes,kilo}` — consolidation is not keeping up |
 | `dirty_files` | uncommitted changes in the vault working tree — an agent wrote and did not commit |

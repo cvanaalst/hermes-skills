@@ -103,7 +103,7 @@ The job applies its own notes rather than waiting for the 07:00 consolidation in
 
 ## Index bookkeeping
 
-`memory/index.md` needs a line per generated note or `check_links.py` reports it `UNINDEXED`: a `## Sports & Health` section with the hub, the year rollups and every month, then `### Exercises` (the analysis notes), `### Health & recovery` (health-overview plus the health months) and `### Weekly plans` (plan notes, one line added per week). When a family of notes grows by the month (health months, ~144 of them), link a whole year on one line — `- Health 2026 (12 months): [[…-01]] [[…-02]] …` — otherwise the index becomes unreadable while still satisfying the checker. Add a `## Decisions` line recording that these notes are generated and that hand-written text belongs in `## Notes`. Derive each summary number from the note's frontmatter, never by hand.
+The Sports & Health sub-index `memory/sports-health/index.md` (split out of `memory/index.md` on 2026-12-25) needs a line per generated note or the index check reports it `UNINDEXED`: hub, year rollups and every month under `## Activity log (Strava)`, then `## Exercises` (the analysis notes), `## Health & recovery` (health-overview plus the health months, one line per year) and `## Weekly plans` (plan notes, one line added per week). When a family of notes grows by the month (health months, ~144 of them), link a whole year on one line — `- Health 2026 (12 months): [[…-01]] [[…-02]] …` — otherwise the index becomes unreadable while still satisfying the checker. Add a `## Decisions` line recording that these notes are generated and that hand-written text belongs in `## Notes`. Derive each summary number from the note's frontmatter, never by hand.
 
 ## Verification checklist
 

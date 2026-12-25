@@ -40,7 +40,7 @@ Class of work: Chris levert bloedanalyses aan als PDF (`analyseYYYYMMDD.pdf`, in
 4. **CSV bijwerken met `scripts/ingest_lab_pdfs.py DATA.csv PDF...`** (append, idempotent). Dedupe op `(datum, parameter, eenheid_norm, waarde_tekst, labo)`; een herdruk van hetzelfde verslag met een andere printdatum geeft dus geen dubbele rijen, een echte nieuwe meting wel. Het script normaliseert eenheden (`x 1.000/µL` en `x10^9/L` → `10^9/L`) zodat dezelfde parameter uit twee labo's één tijdreeks wordt. Exitcode 2 = een PDF leverde 0 rijen.
 5. **Nota's genereren** volgens de vault-layout hieronder, met per afname het aantal afwijkende waarden en de delta t.o.v. de vorige afname.
 6. **Naar de vault schrijven via je eigen inbox.** Je mag alleen `inbox/hermes/` schrijven. Zet de volledige inhoud onder `## Proposed content for `<doelpad>`` (laatste heading in de nota), commit de inbox-batch, en pas toe met `scripts/apply_proposed_notes.py <vault>` uit de `consolidate-vault`-skill.
-7. **Index bijwerken**: één regel per nieuwe nota onder `## Sports & Health` in `memory/index.md`, en `python3 scripts/check_links.py <vault>` moet schoon zijn vóór je pusht.
+7. **Index bijwerken**: één regel per nieuwe nota onder `## Labs` in de Sports & Health-subindex `memory/sports-health/index.md` (niet in `memory/index.md`), en de indexcheck (`check-index.sh <vault>` of `vault_health.py`) moet schoon zijn vóór je pusht.
 8. **Behandeling en suppletie vastleggen** zodra Chris ze noemt: in `build_vault_notes.py` (`MEDICATIE`, `MED_CONTEXT`, `PARAM_CONTEXT`), dan regenereren. Nooit met de hand in de vault editen — de volgende run overschrijft het. Zie `references/medicatiecontext.md`.
 
 ### Droogloop bij een batch nieuwe PDF's
@@ -118,4 +118,4 @@ ref_min;ref_max;ref_tekst;vlag;buiten_ref;gecensureerd;bronbestand;eenheid_norm;
 - **Wijzig je de parser, test dan tegen een synthetische PDF van een ánder labo**: `scripts/make_layout_fixture.py OUT.pdf` bouwt een rapport met andere kolomposities, andere kopwoorden en twee datumkolommen. Plus het referentiebestand (46 rijen, 4 buiten referentie). Wie alleen tegen CMA test, merkt een regressie in de multi-datum- of naamkolomlogica niet.
 - Rijenaantal en 3 spot-checks tegen de PDF, elke keer dat een layout nieuw is.
 - CSV: `python3 -c` met `csv.DictReader` — aantal rijen, aantal unieke `(datum)` waarden, en 0 duplicaten op `(datum,parameter_norm,eenheid_norm,waarde_tekst,labo)` na een tweede run.
-- Vóór de push: `check_links.py <vault>` moet `0 dead links, 0 not in index.md` geven; `memory/index.md` krijgt één regel per nieuwe nota.
+- Vóór de push: de indexcheck moet `0 dead links, 0 unindexed` geven; `memory/sports-health/index.md` krijgt één regel per nieuwe nota.

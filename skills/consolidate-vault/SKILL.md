@@ -43,6 +43,7 @@ Run the steps in order. Use `terminal` for all git calls and `read_file`/`write_
 4. **Delete only processed inbox .md files** (`git rm` or plain `rm`); keep `.gitkeep` and `attachments/`.
 5. **Reconcile `memory/index.md`.** For every file under `memory/`: no dead wikilinks, one line per note in the right section, summary text refreshed when the note changed materially. New notes get a new line; deleted notes lose theirs.
    Check it mechanically instead of by eye: `bash <skill_dir>/scripts/check-index.sh /opt/data/obsidian-vault` prints note vs link counts and lists `DEAD` (linked, no file) and `UNINDEXED` (file, no link) entries. Exit 0 means current — say so in the report; do not invent edits when the counts match.
+   **Sub-indexes:** Sports & Health has its own index, `memory/sports-health/index.md` (split out of `memory/index.md` on 2026-12-25 because the master index had grown too large). `memory/index.md` links to it under `## Sports & Health`; every note under `memory/sports-health/` is listed in the sub-index, not in the master. New labs / Strava / exercises / plan / health notes go into the sub-index's matching section. A `*/index.md` is an index file: its links are pooled with the master index by `check-index.sh` and `vault_health.py`, and the sub-index itself must be linked from `memory/index.md`.
 6. **Commit, then rebase, then push — in that order.**
    ```
    git -C <vault> status --porcelain        # empty → nothing to do, stop here
@@ -69,7 +70,7 @@ Do not answer that with a workflow limit such as "one change per card between co
 - Check the repo has a local identity before editing: `git -C <vault> config --local --get user.email`. Empty means `git add` will stage fine and `git commit` will die with "Author identity unknown", so the run looks successful while nothing is recorded — set `user.name`/`user.email` repo-locally rather than assuming a global one exists after a rebuild or migration.
 - Generated datasets have their own version of the same defect: the Strava sync's `data/strava-all.csv` and month payloads have arrived with the `calories` and `description` columns emptied and the `## Session details` section missing. Merge generated payloads by diffing row-by-row on id and applying only new rows and changed values; never let an emptier snapshot replace a fuller file.
 - Do not "fix" a note by applying a whole inbox block verbatim; empty headings in an inbox block are usually a sloppy editor, not a decision to delete facts.
-- Wikilinks in `index.md` are relative paths without `.md` (`[[projects/hermes-v1-rebuild]]`), not bare titles.
+- Wikilinks in the index files (`memory/index.md`, and sub-indexes such as `memory/sports-health/index.md`) are memory-relative paths without `.md` (`[[projects/hermes-v1-rebuild]]`), not bare titles.
 - Never touch `.obsidian/`, `attachments/`, another agent's unprocessed inbox notes, or the Mnemosyne store.
 - Inbox filenames are UTC (`YYYY-MM-DD-HHMM-slug.md`) but frontmatter `date` is the local date; use in-file dates for ordering.
 

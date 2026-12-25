@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Compare memory/index.md wikilinks against the files actually in memory/.
+# Compare memory index wikilinks against the files actually in memory/.
+# Index files are memory/index.md plus every folder sub-index (memory/*/index.md,
+# e.g. memory/sports-health/index.md). All of their links are pooled and checked
+# together against every note under memory/ (index files themselves excluded).
 # Usage: bash check-index.sh [vault-root]   (default /opt/data/obsidian-vault)
 # Exit 0 = index matches, 1 = drift found, 2 = no index. No GNU-only find
 # flags, so it works on macOS too; paths with spaces are handled.
@@ -10,12 +13,15 @@ if [ ! -f "$idx" ]; then echo "no index at $idx" >&2; exit 2; fi
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
-# files: every note except the index itself, vault-relative, no .md suffix
-( cd "$vault/memory" && find . -name '*.md' ! -name 'index.md' ) \
+# files: every note except the root index (memory/index.md); a folder sub-index
+# (*/index.md) is itself a note and must be linked from the master index.
+# vault/memory-relative, no .md suffix
+( cd "$vault/memory" && find . -name '*.md' ! -path './index.md' ) \
   | sed -e 's#^\./##' -e 's#\.md$##' | sort -u > "$tmp/files"
 
-# links: [[folder/name]], [[folder/name|alias]], [[folder/name#heading]]
-grep -oE '\[\[[^]]+\]\]' "$idx" \
+# links: pooled from all index files; [[folder/name]], [[folder/name|alias]], [[folder/name#heading]]
+( cd "$vault/memory" && find . -name 'index.md' -exec cat {} + ) \
+  | grep -oE '\[\[[^]]+\]\]' \
   | sed -e 's#^\[\[##' -e 's#\]\]$##' -e 's#|.*$##' -e 's##.*$##' -e 's#\.md$##' \
   | sed 's#^/##' | sort -u > "$tmp/links"
 
