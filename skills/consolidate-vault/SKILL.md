@@ -44,6 +44,7 @@ Run the steps in order. Use `terminal` for all git calls and `read_file`/`write_
 5. **Reconcile `memory/index.md`.** For every file under `memory/`: no dead wikilinks, one line per note in the right section, summary text refreshed when the note changed materially. New notes get a new line; deleted notes lose theirs.
    Check it mechanically instead of by eye: `bash <skill_dir>/scripts/check-index.sh /opt/data/obsidian-vault` prints note vs link counts and lists `DEAD` (linked, no file) and `UNINDEXED` (file, no link) entries. Exit 0 means current — say so in the report; do not invent edits when the counts match.
    **Sub-indexes:** Sports & Health has its own index, `memory/sports-health/index.md` (split out of `memory/index.md` on 2026-12-25 because the master index had grown too large). `memory/index.md` links to it under `## Sports & Health`; every note under `memory/sports-health/` is listed in the sub-index, not in the master. New labs / Strava / exercises / plan / health notes go into the sub-index's matching section. A `*/index.md` is an index file: its links are pooled with the master index by `check-index.sh` and `vault_health.py`, and the sub-index itself must be linked from `memory/index.md`.
+   To keep the index readable while satisfying the checker, group bulky families on one line per year (`- Health 2026 (12 months): [[…-01]] [[…-02]] …`) instead of one line per note.
 6. **Commit, then rebase, then push — in that order.**
    ```
    git -C <vault> status --porcelain        # empty → nothing to do, stop here
@@ -53,6 +54,22 @@ Run the steps in order. Use `terminal` for all git calls and `read_file`/`write_
    git -C <vault> push
    ```
 7. **Verify locally, then prove the push landed.** `git -C <vault> status --porcelain` (clean), `git -C <vault> log --oneline -1`, then `git -C <vault> fetch -q origin && git -C <vault> rev-parse HEAD origin/<branch>` — equal shas are the only proof. A commit can succeed locally while the push fails (missing git identity, expired deploy key, rejected ref) and the local log looks identical either way. If the push was rejected, pull --rebase --autostash again and retry once before reporting failure.
+
+## Splitting a growing section into a folder sub-index
+
+When a section of `memory/index.md` grows past a screenful or two (Sports & Health reached ~210 lines of a 280-line file), move it to `memory/<folder>/index.md` instead of thinning summaries:
+
+1. **Classify, do not rewrite.** Bucket the section's bullet lines by link target (`sports-health/labs/…` → Labs, year/month/hub → Activity log, `exercises-*` → Exercises, `tyrun-*` → Races & standards, `health-*` → Health & recovery, `plan-*` → Weekly plans) and carry each summary line verbatim into the sub-index.
+2. **Master index keeps one pointer line:** `- [[sports-health/index]] — Sports & Health sub-index: …`. The sub-index is itself a note, so it must stay linked from the master index; the master no longer lists its children.
+3. **Teach the checkers that `*/index.md` is an index file.** `check-index.sh` and `vault_health.py` pool the wikilinks of every `index.md` under `memory/` and count a sub-index as a linked note. Two traps bite the moment you do:
+   - `find . -name '*.md' ! -name 'index.md'` also drops the sub-index from the "files" list (the name matches at any depth), so the pointer link `[[sports-health/index]]` is reported DEAD — exclude only the root index (`! -path './index.md'`, or `p != mem / 'index.md'` in Python).
+   - a wikilink back to `[[index]]` inside the sub-index is DEAD too, because the root index is not in the note set — write that backlink as plain text (`memory/index.md`) instead.
+4. **Repoint the writers.** Any skill or AGENTS.md line that says "add a line to `## Sports & Health` in `memory/index.md`" (labs, Strava log, weekly plans, races) must name the sub-index and its section instead — grep `memory/index.md` across the profile skills and the vault's own AGENTS.md, don't assume the consolidation skill is the only place.
+5. **Verify before committing:** `bash <skill_dir>/scripts/check-index.sh <vault>` prints `index is current` and `vault_health.py` prints `vault is healthy`.
+
+**The vault's AGENTS.md is a protected agent-instruction file.** Editing it raises an approval prompt; a prompt that times out is NOT consent — do not retry the same edit through a terminal heredoc, and do not treat it as done. Do the rest of the split first, then state the exact pending AGENTS.md line to the user and apply it once they approve.
+
+**macOS portability:** keep `check-index.sh` sed expressions free of `#` delimiters (`s/|.*$//`, not `s#|.*$##`) — BSD sed rejects an empty pattern/odd delimiter with `bad flag in substitute command`. On a case-insensitive Mac volume the vault folder on disk may be `memory/Sports-Health/` while git stores `memory/sports-health/`; rename it to lowercase (two-step `mv` via a temp name) so `find` output matches the wikilinks.
 
 ## The note format that makes merging cheap
 
