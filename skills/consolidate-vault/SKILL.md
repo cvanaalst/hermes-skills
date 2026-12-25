@@ -13,7 +13,7 @@ metadata:
 
 # Consolidate the shared vault
 
-Daily promotion pass: turn inbox notes written by the three agents into merged `memory/` entries, then commit and push. This is the ONLY workflow allowed to edit `memory/` or delete processed inbox notes (vault `AGENTS.md` §4).
+Daily promotion pass: turn inbox notes written by the three agents into merged `memory/` entries, then commit and push. This is the ONLY workflow allowed to edit `memory/` or delete processed inbox notes (vault `AGENTS.md`).
 
 Vault root: `/opt/data/obsidian-vault` (override with `OBSIDIAN_VAULT_PATH`). Read `AGENTS.md` first if it exists and treat it as authoritative.
 
@@ -23,7 +23,7 @@ Vault root: `/opt/data/obsidian-vault` (override with `OBSIDIAN_VAULT_PATH`). Re
 - Inbox notes from `claude/`, `hermes/` or `kilo/` are waiting to be merged into `memory/`.
 - `memory/index.md` has drifted from the actual files under `memory/`.
 
-Not for ordinary work: outside this workflow you may only create notes in `inbox/hermes/`, never edit `memory/`.
+Not for ordinary work: outside this workflow, write only in `inbox/hermes/` (new notes, or updates to your own unprocessed ones); `memory/` is read-only.
 
 ## Procedure
 
