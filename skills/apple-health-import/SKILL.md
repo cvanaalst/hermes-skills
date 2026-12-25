@@ -21,9 +21,13 @@ $PY $T publish --out DIR               # wrap as inbox notes (folder: sports-hea
 ```
 
 The vault gets `memory/sports-health/health-overview.md`, `health-YYYY-MM.md` and one
-`memory/sports-health/data/health-daily.csv`. The weekly refresh job (Sunday 18:00
-Europe/Brussels) imports the newest `attachments/health_export*.json`, renders, publishes
-and consolidates; it no-ops when no newer export exists.
+`memory/sports-health/data/health-daily.csv`. In the coach profile **the import is manual**:
+Chris sends the JSON (the "Claude Research" preset, weekly since 20 Dec 2026), you run
+`import` → `render` → filtered `publish`. A reminder job `4ea81c9f5f35` (sundays 09:00
+Europe/Brussels, no_agent, script `$HERMES_HOME/scripts/health_export_reminder.py`,
+delivers to telegram) asks him for the export each week. There is no health-export
+refresh job in this install — do not assume an `attachments/health_export*.json` gets
+imported on its own.
 
 Trend rules (declared in `RULES` in `health_trends.py` and printed into the note):
 resting HR +3/+5 bpm week over week, HRV −10/−20 %, sleep −0.75 h vs 28-day or <6.0 h,

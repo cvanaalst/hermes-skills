@@ -22,11 +22,16 @@ The live, silent monitor for "is there a smaller MLX build of Qwen4 yet?" — th
 - The watch needs re-baselining, or its log shows failed scans.
 - Any new Qwen4 open-weight release where an MLX quant is expected.
 
-## Live job
+## Live job — STOPPED 2026-12-25
 
-| Thing | Value |
+Retired at Chris's request on 2026-12-25 ("close this - no new actions required"). No cron job
+with id `027a647a916f` exists in the research profile any more and none was found on 2026-12-25;
+the watch is closed. The details below describe the job as it was configured while it ran and are
+kept for reference only — do not recreate it without an explicit request.
+
+| Thing | Value while active |
 |---|---|
-| Job id | `027a647a916f` — "Qwen4 MLX — smaller build watch" |
+| Job id | `027a647a916f` — "Qwen4 MLX — smaller build watch" (removed) |
 | Schedule | daily 07:00 Europe/Brussels, `no_agent`, script stdout only |
 | Delivery | **Telegram** (desktop/CLI sessions cannot receive live pushes; `deliver="origin"` silently becomes local history) |
 | Script | `profiles/research/scripts/qwen4_mlx_watch.py` (job field = bare filename `qwen4_mlx_watch.py`) |

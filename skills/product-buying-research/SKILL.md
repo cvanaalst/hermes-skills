@@ -69,6 +69,9 @@ A shortlist that the user wants re-run on a schedule is a different deliverable:
 Hand the shortlist over as a machine-readable registry (id, name, panel, shop URL, one-line `why`, rank) rather than
 re-researching each run, then:
 
+If `watches/` is missing when a scheduled sweep runs, do not return a no-op: transcribe the open
+decisions from the vault `memory/research/` notes into `watches/<slug>.json` (baseline price, date,
+source URL, 10% threshold, `status: open`), flag that the file was created from the note, then sweep.
 - one ISO-week key per run, appended — never rewrite earlier weeks;
 - dropped models stay in the file with `dropped_week` + `drop_reason` and render greyed out, so the report shows what
   left the market and when;
@@ -142,14 +145,17 @@ Channel assignment is fixed and is not a per-task choice:
 ## Pitfalls (always on)
 
 - **Brand is not a platform.** Check the OS on the manufacturer's model page for that model year.
-- **Never rank a model no retailer can ship.** Stock is checked separately from price, per model.
-- **One product, one line.** Cross-market aliases (C8L / C89L / QM8L) and sibling trims are not
-  separate candidates.
+- **Never rank a model no retailer can ship.** Stock is checked separately from price, per model. `BackOrder` is not stock: LG.com/BE's schema.org offers use `BackOrder` for a TV that cannot be bought yet — treat it as out of stock and never let it win a best-deal total.
+- **One product, one line.** Cross-market aliases (C8L / C89L / QM8L) are the same SKU and are never separate candidates. Retailer-specific sibling codes (e.g. LG `OLED65G67LW` vs `OLED65G68LW`) are separate SKUs: keep one row per code, and track both only when the user explicitly names or accepts both.
 - **A spec sheet is not a review.** Rank on measured figures (nits at the size being bought, zones,
   input lag, HDMI bandwidth); a hands-on preview with no measurements is not evidence.
 - **The tested SKU is usually not the SKU on the shelf.** When the retailer lists a sibling revision,
   rank the sibling but attribute the grade to the model that earned it in the same sentence; a lab score
   never travels to a different code unlabelled.
+- **Comparators are keyed by EAN, not by the marketing name.** A comparator page for "LG G6 65 inch"
+  can be the G67LW or G69LS while the brief names the G68LW: match the EAN/model code before quoting any
+  price, and never aggregate a sibling's cheaper price into the requested code's total. Sibling codes
+  are a footnote or a named alternative, not the answer.
 - **Accessories-only search results are an availability answer.** A retailer search for `<brand> <model>`
   that returns filters, mats or cleaning fluid means the unit is not listed — record it as a verified gap,
   not a failed lookup, and never fill the slot with a lookalike.
