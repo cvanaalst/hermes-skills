@@ -1,6 +1,6 @@
 ---
-name: watchers
-description: Poll RSS, JSON APIs, and GitHub with watermark dedup.
+name: watchers-recipes
+description: Watchers plus silent no_agent cron and report-publishing recipes.
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -10,7 +10,7 @@ metadata:
     tags: [cron, polling, rss, github, http, automation, monitoring]
     category: devops
     requires_toolsets: [terminal]
-    related_skills: []
+    related_skills: [watchers]
 ---
 
 # Watchers

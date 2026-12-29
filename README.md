@@ -30,7 +30,7 @@ silently skipped). A skill may carry `references/`, `scripts/`, `templates/`.
 | `travel/trip-planning` | trip-planner (Atlas) | End-to-end trip planning procedure |
 | `travel/trip-tracker` | trip-planner (Atlas) | Cross-trip register + weekly Monday review (change diff, price checks only for unbooked items, one-shot deadline/check-in reminders, PDF build + keep-newest-5 rotation) |
 | `mac-files` | local Mac Hermes | Find files on the Mac and the NAS shares (Spotlight + find, SMB mounts) — backup copy; installed locally |
-| `watchers` | research | Official watchers skill (RSS/JSON/GitHub) plus this install's silent `no_agent` cron + report-publish lessons — re-pointed at the tap so the merged copy is the one that updates |
+| `watchers-recipes` | research | Official `watchers` skill content plus this install's silent `no_agent` cron + report-publish lessons; renamed so the tap install does not collide with `official/devops/watchers` |
 
 ## Adding a skill
 
@@ -48,9 +48,9 @@ silently skipped). A skill may carry `references/`, `scripts/`, `templates/`.
    forcing anything else. Before a `--force` reinstall of a skill that earned local lessons,
    sync the profile copy into this repo first — the reinstall overwrites it.
 
-`watchers` is a merged copy of the official skill: installing it by name resolves to
-`official/devops/watchers`, so research keeps the merged file in `profiles/research/skills/devops/watchers/`
-and this repo is its backup — a `--force` official update reverts it, re-copy from here.
+`watchers-recipes` is the tap-installable copy of the official `watchers` skill with local lessons
+added. It is renamed because installing under the name `watchers` resolves to `official/devops/watchers`
+and replaces the copy with official stock; a distinct name avoids the collision.
 
 Two skills are mirrored here but stay installed locally rather than tap-installed:
 `design-taste-frontend` (≈1000 files / 40 MB of assets — per-file API install is
