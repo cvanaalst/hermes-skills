@@ -7,8 +7,9 @@ One copy of each, kept here so the six profiles stop drifting. Installed per pro
 
 ## Layout
 
-Category folder / skill folder / `SKILL.md` — the same shape Hermes uses in a profile's
-`skills/` directory. A skill may carry `references/`, `scripts/`, `templates/`.
+Flat: `skills/<name>/SKILL.md` — one top-level directory per skill, no category folders
+(the tap reader lists only the top-level dirs of `skills/`; a category subfolder is
+silently skipped). A skill may carry `references/`, `scripts/`, `templates/`.
 
 | Skill | Used by | What it is |
 |---|---|---|
@@ -29,21 +30,23 @@ Category folder / skill folder / `SKILL.md` — the same shape Hermes uses in a 
 | `travel/trip-planning` | trip-planner (Atlas) | End-to-end trip planning procedure |
 | `travel/trip-tracker` | trip-planner (Atlas) | Cross-trip register + weekly Monday review (change diff, price checks only for unbooked items, one-shot deadline/check-in reminders, PDF build + keep-newest-5 rotation) |
 | `mac-files` | local Mac Hermes | Find files on the Mac and the NAS shares (Spotlight + find, SMB mounts) — backup copy; installed locally |
+| `watchers` | research | Official watchers skill (RSS/JSON/GitHub) plus this install's silent `no_agent` cron + report-publish lessons — re-pointed at the tap so the merged copy is the one that updates |
 
 ## Adding a skill
 
-1. New folder at `category/name/` with a `SKILL.md` (frontmatter: name, description).
+1. New folder at `skills/<name>/` (flat, no category) with a `SKILL.md` (frontmatter: name, description).
 2. Commit and push.
 3. In each profile that should have it:
-   `hermes -p <profile> skills install --force skills-sh/cvanaalst/hermes-skills/<name>`
+   `hermes -p <profile> skills install --yes --force cvanaalst/hermes-skills/skills/<name>`
    (or `hermes -p <profile> skills update` for ones already installed).
 
-   The `skills-sh/` prefix is how Hermes resolves a GitHub-resident skill; the bare
-   `cvanaalst/hermes-skills/<name>` form falls back to the same index and works too when
-   the entry is fresh. `--force` is needed because the skill-security scanner flags
-   `os.environ` reads in our scripts (dump_all_env / python_os_environ /
-   agent_config_ref) — our own scripts read their credentials from .env, so the scan
-   verdict is expected. Review the finding list before forcing anything else.
+   Use the bare `owner/repo/skills/<name>` path: since Hermes 1.1 the `skills-sh/` prefix
+   is refused (skills.sh is a retired source). `--force` is needed because the
+   skill-security scanner flags `os.environ` reads and subprocess calls in our scripts
+   (python_os_environ, agent_config_ref, python_subprocess) — our own scripts read their
+   credentials from .env, so the scan verdict is expected. Review the finding list before
+   forcing anything else. Before a `--force` reinstall of a skill that earned local lessons,
+   sync the profile copy into this repo first — the reinstall overwrites it.
 
 Two skills are mirrored here but stay installed locally rather than tap-installed:
 `design-taste-frontend` (≈1000 files / 40 MB of assets — per-file API install is
