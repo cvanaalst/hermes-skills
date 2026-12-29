@@ -81,6 +81,10 @@ source URL, 10% threshold, `status: open`), flag that the file was created from 
 Belgian-TV instance with working scraper, renderer and cron wiring: `be-tv-price-watch`. Threshold alerts on a single
 item are `product-price-monitor`, not this skill.
 
+Mechanics of a shortlist-to-watch build — registry JSON, the no_agent script, the reports-site page with
+price evolution, cron creation and the verification pitfalls: `references/recurring-watch-wiring.md`.
+Non-TV instance: the Thunderbolt NVMe enclosure watch (`watches/nvme-behuizing-tb.json`, `scripts/nvme_behuizing_watch.py`, page `/nvme-behuizing-tb/`).
+
 #### The ranking is a one-off job — the recurring run must re-derive it
 
 A registry handed over once freezes the answer: the watch then re-prices ten models forever and calls the cheapest
@@ -100,6 +104,10 @@ contract, both directions:
   desirable outcome; silence is not.
 - Budget the run accordingly: enumerating is seconds, review verification is minutes. Limit review work to the
   contenders that could plausibly win a tier — not all 20 candidates.
+- A deterministic (`no_agent`) watch cannot do this re-derivation. Then the page must carry the ranking
+  week (`rang 2026-W52`) and say the order stands until a material change; the script only flags (candidate
+  under budget, new cheapest, ≥ € 5 / 5 % move) so the next research pass re-ranks. Never let a
+  script-only page imply the ranking was re-derived that week.
 
 ### 11. Diagnosing a watch that skipped the research step
 
@@ -118,16 +126,18 @@ before the next run, not after it.
 6. **Practical market notes**: VAT, delivery and installation costs, cashback mechanics, vouchers, sale end date.
 7. **One honest sentence on what the requirement costs them** (e.g. the strong OLEDs at the same money run a different OS).
 8. **The vault note is the delivery, not an optional extra** (user-decided 2026-11-28). The report lands as a note in `inbox/hermes/` — frontmatter, the verdict as a callout, the table, the numbered findings, the explicit gaps section, and the paths/citations. Obsidian is where the user reads and searches; a markdown file on disk that you merely mention is not delivery. Write it in the same turn you deliver, not when asked.
+9. **Budget tiering, claim vs measured, € per GB/s.** When the user has stated a hard budget ceiling, rank the models that fit first (1…n) and the above-budget step-ups as a separate block with its own numbering, saying so in one line above the table: an over-budget faster model never outranks an in-budget pick in the numbered ranking. Mark every performance figure as `measured` (tester + host + SSD named) or `claim` (manufacturer), never a blend. When only one class has tests, a `€/GB/s` column computed from the best available read figure is an order-of-magnitude aid only, captioned as such; when no test exists on the user's machine, say so in the gaps section.
+10. **If the brief asks for "a Hermes report" (a file), write it too.** Full report to the profile's `reports/<slug>-YYYY-MM-DD.md` with the PDF rendered beside it (`scripts/md_to_pdf_report.py`, or the `pdf` skill when it is richer), put the path in chat with a 3-line answer, and still write the vault note in the same turn (`vault_note.py`). A file in `reports/` never replaces the vault note.
 
 Cite the specific claim with the specific link; no link pile at the bottom. State the date prices were checked.
 
-## Delivery routing: vault only (user-decided 2026-11-28)
+## Delivery routing: vault for the report, reports site for an approved watch
 
 Channel assignment is fixed and is not a per-task choice:
 
 | Deliverable | Goes to | Never |
 |---|---|---|
-| `product-buying-research` (this skill) | Obsidian vault, `<vault>/inbox/hermes/` | the reports site; a local file that is merely named in chat |
+| `product-buying-research` (this skill) | Obsidian vault, `<vault>/inbox/hermes/`; and, once the shortlist is approved as a recurring watch (or the user says "op Hermes reports"), a watch page on the reports site `<slug>/index.html` | the reports site *instead of* the vault note; a local file that is merely named in chat |
 | `be-tv-price-watch` | reports site (`/opt/data/reports`) | the vault |
 
 - Deliver with `python scripts/vault_note.py --source <report.md> --project <slug> --title "<H1>"`.
@@ -139,8 +149,16 @@ Channel assignment is fixed and is not a per-task choice:
   daily consolidation gives each run its own memory file instead of overwriting last week's.
 - Never write outside `inbox/hermes/`, never touch `memory/` outside consolidation, never
   `git add -A` in the vault — another agent's half-finished work would ride along in this commit.
-- Do not put research sections on the price-watch page: the site carries prices and the ranking, the
-  vault carries the research report. One artifact per channel.
+- One artifact per channel: the vault carries the research report; the reports site carries the live watch
+  page. Once the user approves the shortlist as a weekly routine the watch page repeats the verdict,
+  pros/cons and price evolution (that is what the user asked for), while the vault note is still written
+  from the same markdown source on the day of the research.
+- When the brief says "Hermes report" or otherwise asks for a file: write the full report to
+  `reports/<slug>-YYYY-MM-DD.md` with the PDF rendered beside it (`scripts/md_to_pdf_report.py`), hand the
+  path over in chat (PDF as `MEDIA:<abs path>`) and still write the vault note from the same markdown
+  source. "Hermes report" in a brief is that file, not the reports site. "Zet het op Hermes reports" /
+  "op de reports site" means publishing the watch page (`<slug>/index.html`) and the hub entry instead —
+  see `references/recurring-watch-wiring.md`.
 
 ## Pitfalls (always on)
 
@@ -149,6 +167,9 @@ Channel assignment is fixed and is not a per-task choice:
 - **One product, one line.** Cross-market aliases (C8L / C89L / QM8L) are the same SKU and are never separate candidates. Retailer-specific sibling codes (e.g. LG `OLED65G67LW` vs `OLED65G68LW`) are separate SKUs: keep one row per code, and track both only when the user explicitly names or accepts both.
 - **A spec sheet is not a review.** Rank on measured figures (nits at the size being bought, zones,
   input lag, HDMI bandwidth); a hands-on preview with no measurements is not evidence.
+- **"Up to" is a claim until someone measured it.** Put `claim` next to a manufacturer's figure and
+  `measured` (tester + host + SSD) next to a test result; never blend the two into one number, and never
+  let a claim win a ranking against a comparable measured figure.
 - **The tested SKU is usually not the SKU on the shelf.** When the retailer lists a sibling revision,
   rank the sibling but attribute the grade to the model that earned it in the same sentence; a lab score
   never travels to a different code unlabelled.
@@ -159,7 +180,8 @@ Channel assignment is fixed and is not a per-task choice:
 - **Accessories-only search results are an availability answer.** A retailer search for `<brand> <model>`
   that returns filters, mats or cleaning fluid means the unit is not listed — record it as a verified gap,
   not a failed lookup, and never fill the slot with a lookalike.
-- **Deliver to the vault, not the reports site** — see "Delivery routing".
+- **Deliver the report to the vault** (plus the `reports/` file when the brief asks for one); a watch page goes
+  on the reports site only once the shortlist is approved as a recurring routine — see "Delivery routing".
 
 Everything else — decimal-comma parsing, `?page=N`, category-vs-market, cashback vs shelf price,
 outlet score incomparability, size-mismatched measurements, frozen registries — is in
@@ -167,7 +189,8 @@ outlet score incomparability, size-mismatched measurements, frozen registries �
 
 ## Verification
 
-- [ ] If this answer becomes a watch, the watch re-derives the ranking each run (calls back into steps 5–7), not just at hand-over.
+- [ ] If this answer becomes a watch: either the run re-derives the ranking (agent run, steps 5–7), or the page
+      carries the ranking week and flags candidates for the next research pass (script-only watch).
 - [ ] A stored ranking older than the current week is labelled stale, not presented as current.
 - [ ] Every recommended model is confirmed available (stock or dated lead time) at a named Belgian retailer.
 - [ ] Every price carries currency, VAT basis, delivery cost, and the date checked.
@@ -179,6 +202,8 @@ outlet score incomparability, size-mismatched measurements, frozen registries �
 - [ ] The final answer opens with a buyable recommendation and a price.
 - [ ] The report was delivered with `vault_note.py` and printed `on origin/main: YES` — not pasted into the reports site, not left as a local file only.
 - [ ] The project slug carries the ISO week, so this run's note cannot overwrite an earlier week's.
+- [ ] A watch page published on the reports site: `HEAD == origin/main` and the public URL served this
+      run's unique build marker (retry ~2 min for Pages lag; a repeated date string proves nothing).
 
 ## Support Files
 
@@ -186,3 +211,6 @@ outlet score incomparability, size-mismatched measurements, frozen registries �
 - `references/review-sources.md` — which outlets return measured reviews (TVs) and which publish scored tables where no measurement bench exists (radios, audio, small appliances).
 - `scripts/coolblue_scan.py` — scan any Coolblue category/filter URL into a sortable price+stock listing.
 - `scripts/vault_note.py` — deliver a finished report into `<vault>/inbox/hermes/` with frontmatter, single-path commit, push and `origin/main` verification (see "Delivery routing").
+- `references/thunderbolt-nvme-enclosures.md` — Thunderbolt 4/5 NVMe enclosure domain notes: controller ceilings, measured-vs-claimed speeds, checks before buying, which Belgian shops carry them, and the weekly-run checklist.
+- `references/recurring-watch-wiring.md` — approved shortlist → weekly watch on the Hermes reports site: registry, no_agent script, page with price evolution, cron, verification pitfalls.
+- `scripts/md_to_pdf_report.py` — render a finished markdown report to an A4 PDF (headings, bullets, tables) beside the `.md`.

@@ -136,6 +136,8 @@ One plain command covers three of the four, then the connector covers the fourth
 
 Verified 2026-12-18 against the bridge on 18–23 Dec: same events for Prive/Family; Strive feed matched the CrossFit sessions. In cron prefer this route over AppleScript even when the Mac is awake.
 
+- **Moved recurring instances are invisible to a narrow server time-range query** (seen 2026-12-28 with "Eten Opa", a weekly Wednesday 12:00 event whose 29 Dec instance was an override with RECURRENCE-ID 30 Dec and DTSTART 29 Dec): iCloud filters on the RECURRENCE-ID slot, so `--start 29 --end 30` returned no Eten Opa while `--start 29 --end 31` did. `icloud_cal.fetch()` therefore queries a window padded by 31 days on both sides and `expand()` clips to the requested range — never shrink that padding back.
+
 ### Whose event is it — conflict rules (Chris's convention)
 
 - **Prive** is always Chris only. Nothing in it is ever Cecile's.
