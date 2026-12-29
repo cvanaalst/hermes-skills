@@ -48,6 +48,10 @@ silently skipped). A skill may carry `references/`, `scripts/`, `templates/`.
    forcing anything else. Before a `--force` reinstall of a skill that earned local lessons,
    sync the profile copy into this repo first — the reinstall overwrites it.
 
+`watchers` is a merged copy of the official skill: installing it by name resolves to
+`official/devops/watchers`, so research keeps the merged file in `profiles/research/skills/devops/watchers/`
+and this repo is its backup — a `--force` official update reverts it, re-copy from here.
+
 Two skills are mirrored here but stay installed locally rather than tap-installed:
 `design-taste-frontend` (≈1000 files / 40 MB of assets — per-file API install is
 impractical) and `be-tv-price-watch` (skills.sh index entry for this repo is stale;
